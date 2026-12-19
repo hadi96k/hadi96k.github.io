@@ -196,6 +196,14 @@ footer .logo{justify-content:center;margin:0 0 10px;color:var(--ink)}
 .btn-copy{flex:1;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:850;cursor:pointer;transition:.22s}
 .btn-copy:hover{background:var(--accent-d);transform:translateY(-2px)}
 .btn-close{padding:14px 20px;border:1.5px solid var(--line);border-radius:12px;background:transparent;font:inherit;font-weight:800;cursor:pointer}
+.order-form{margin:18px 0 4px;padding:18px;border:1.5px solid var(--accent);border-radius:18px;background:rgba(228,87,46,.07)}
+.order-form h4{font-size:18px;margin-bottom:4px}.order-form .hint{font-size:13.5px;margin-bottom:14px}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.order-grid .full{grid-column:1/-1}
+.order-form label{display:block;font-size:13px;font-weight:850;margin-bottom:5px}
+.btn-send{width:100%;margin-top:14px;padding:16px;border:0;border-radius:13px;background:var(--accent);color:#fff;font:inherit;font-size:16.5px;font-weight:900;cursor:pointer;box-shadow:0 14px 30px -12px rgba(228,87,46,.7);transition:.22s}
+.btn-send:hover{background:var(--accent-d);transform:translateY(-2px)}
+.btn-copy2{background:none;border:0;color:inherit;opacity:.72;font:inherit;font-size:13.5px;font-weight:750;text-decoration:underline;cursor:pointer;padding:8px}
+@media(max-width:560px){.order-grid{grid-template-columns:1fr}}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,84px);background:var(--ink);color:var(--paper);padding:13px 22px;border-radius:13px;font-weight:820;z-index:100;transition:transform .42s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow)}
 #toast.show{transform:translate(-50%,0)}
 
@@ -717,7 +725,7 @@ window.renderPeople=()=>{let q=(document.getElementById('peopleQ').value||'').to
   <div class="stars" aria-label="Rate">${[1,2,3,4,5].map(n=>`<button onclick="ratePerson('${esc(p.name)}',${n})" aria-label="${n} stars">★</button>`).join('')}</div>
   <button class="pbtn" onclick="hirePerson('${esc(p.name)}','${esc(p.skill)}')">Hire</button></article>`}).join('')};
 window.ratePerson=(name,n)=>{let r=db.ratings[name]||{avg:0,n:0};r.avg=(r.avg*r.n+n)/(r.n+1);r.n++;db.ratings[name]=r;save();renderPeople()};
-window.hirePerson=(name,skill)=>{platTab('dash',document.querySelectorAll('.tab')[3]);document.getElementById('odName').value=skill+' order with '+name};
+window.hirePerson=(name,skill)=>{currentItem=skill+' with '+name;$('modalCover').style.background='linear-gradient(140deg,#0e3a34,#175e54)';$('modalCover').style.color='#f6f1e7';$('modalCover').innerHTML='<span>'+skill.slice(0,1)+'</span>';$('modalCat').textContent=ar?'توظيف من السوق':'Marketplace hire';$('modalTitle').textContent=skill;$('modalDesc').textContent=ar?'عبّي نموذج الطلب تحت واضغط إرسال، ومنأكد النطاق والسعر والموعد كتابة قبل البدء.':'Fill in the order form below and press send. Scope, price and deadline are confirmed in writing before work starts.';paintOrderForm();$('modal').classList.add('open');document.body.style.overflow='hidden'};
 window.postProject=e=>{e.preventDefault();db.jobs.unshift({id:'j'+Date.now(),title:document.getElementById('pjTitle').value,cat:document.getElementById('pjCat').value,
  budget:document.getElementById('pjBudget').value,due:document.getElementById('pjDue').value,desc:document.getElementById('pjDesc').value,
  by:db.user?db.user.name:'FreelanceKit member',props:[]});save();e.target.reset();platTab('jobs',document.querySelector('.tab'));return false};
@@ -826,14 +834,23 @@ renderAll();
         <div><b id="feat2t">Made to reuse</b><span id="feat2">Use the same design again for new posts or events.</span></div>
         <div><b id="feat3t">Simple payment</b><span id="feat3">USDT, USDC or a card payment link, agreed before delivery.</span></div>
       </div>
-      <details class="order-details">
-        <summary id="orderSummary">See the ready order message</summary>
-        <div class="order-text" id="orderOut"></div>
-      </details>
+      <form class="order-form" id="orderForm" onsubmit="return submitOrder(event)">
+        <h4 id="orderFormTitle">Order this now</h4>
+        <p class="hint" id="orderFormHint">Fill this in and press send. Your email app opens with the order ready, just press send there too.</p>
+        <div class="order-grid">
+          <div><label id="lblName" for="ordName">Your name</label><input id="ordName" required autocomplete="name" placeholder="Your name"></div>
+          <div><label id="lblEmail" for="ordEmail">Your email</label><input id="ordEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+          <div class="full"><label id="lblDetails" for="ordDetails">What do you need?</label><textarea id="ordDetails" required rows="3" placeholder="Tell us about your project, deadline and anything important"></textarea></div>
+          <div class="full"><label id="lblPay" for="ordPay">How will you pay?</label>
+            <select id="ordPay"><option>USDT</option><option>USDC</option><option value="Card payment link">Card payment link</option></select></div>
+        </div>
+        <button class="btn-send" id="sendBtn" type="submit">Send my order</button>
+      </form>
       <div class="modal-actions">
-        <button class="btn-copy" id="copyBtn" onclick="copyOrder()">Copy order message</button>
+        <button class="btn-copy2" id="copyBtn" type="button" onclick="copyOrder()">or copy the order text</button>
         <button class="btn-close" id="closeBtn" onclick="closeModal()">Keep browsing</button>
       </div>
+      <div class="order-text" id="orderOut" hidden></div>
     </div>
   </div>
 </div>
@@ -888,6 +905,36 @@ const SERVICES={
  ar:['كتابة وSEO وترجمة','مقالات ونصوص منتجات وترجمة عربي إنجليزي، مكتوبة لقارئ حقيقي أولاً.','مقالات','كتابة واضحة بينقرأ لآخرها.','SEO','عناوين ونية بحث مضبوطة.','عربي / إنجليزي','طبيعي باللغتين.']},
  accounting:{en:['Accounting support','Spreadsheets, invoicing help and tidy records for small businesses that need order, not software.','Sheets','Clean spreadsheets you can follow.','Invoices','Simple invoicing help and records.','Order','Tidy files, ready when you need them.'],
  ar:['دعم محاسبي','جداول وفواتير وسجلات مرتبة لمشاريع صغيرة بدها نظام، مو برامج معقدة.','جداول','جداول نظيفة وسهلة المتابعة.','فواتير','مساعدة بسيطة بالفواتير والسجلات.','نظام','ملفات مرتبة وجاهزة وقت الحاجة.']}};
+let currentItem='';
+function paintOrderForm(){
+  $('orderFormTitle').textContent=ar?'اطلب هلأ':'Order this now';
+  $('orderFormHint').textContent=ar?'عبّي هالنموذج واضغط إرسال. بيفتح تطبيق الإيميل والطلب جاهز، واضغط إرسال هناك كمان.':'Fill this in and press send. Your email app opens with the order ready, just press send there too.';
+  $('lblName').textContent=ar?'اسمك':'Your name';$('ordName').placeholder=ar?'اسمك':'Your name';
+  $('lblEmail').textContent=ar?'إيميلك':'Your email';
+  $('lblDetails').textContent=ar?'شو بدك بالضبط؟':'What do you need?';
+  $('ordDetails').placeholder=ar?'احكيلنا عن شغلك والموعد وأي شي مهم':'Tell us about your project, deadline and anything important';
+  $('lblPay').textContent=ar?'كيف رح تدفع؟':'How will you pay?';
+  $('sendBtn').textContent=ar?'ابعت طلبي':'Send my order';
+  $('copyBtn').textContent=ar?'أو انسخ نص الطلب':'or copy the order text';
+  $('closeBtn').textContent=ar?'كمّل تصفح':'Keep browsing';
+}
+function orderText(){
+  const n=$('ordName').value.trim(),e=$('ordEmail').value.trim(),d=$('ordDetails').value.trim(),pay=$('ordPay').value;
+  return (ar?'طلب جديد من موقع FreelanceKit':'New order from the FreelanceKit website')+'\n\n'+
+    (ar?'الطلب: ':'Order: ')+currentItem+'\n'+
+    (ar?'الاسم: ':'Name: ')+n+'\n'+
+    (ar?'الإيميل: ':'Email: ')+e+'\n'+
+    (ar?'الدفع: ':'Payment: ')+pay+'\n\n'+
+    (ar?'التفاصيل:\n':'Details:\n')+d+'\n\n'+
+    (ar?'بانتظار تأكيد النطاق والسعر والموعد كتابة قبل البدء.':'Please confirm scope, price and deadline in writing before starting.');
+}
+function submitOrder(ev){
+  ev.preventDefault();
+  const subject=(ar?'طلب FreelanceKit: ':'FreelanceKit order: ')+currentItem;
+  window.location.href='mailto:hadihamed519@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(orderText());
+  toast(ar?'فتحنا الإيميل والطلب جاهز، اضغط إرسال هناك':'Email opened with your order ready, press send there');
+  return false;
+}
 function openService(row){
   const d=SERVICES[row.dataset.service][ar?'ar':'en'];
   $('modalCover').style.background='linear-gradient(140deg,#0e3a34,#175e54)';
@@ -898,11 +945,7 @@ function openService(row){
   $('feat1t').textContent=d[2];$('feat1').textContent=d[3];
   $('feat2t').textContent=d[4];$('feat2').textContent=d[5];
   $('feat3t').textContent=d[6];$('feat3').textContent=d[7];
-  $('orderSummary').textContent=ar?'شوف رسالة الطلب الجاهزة':'See the ready order message';
-  $('copyBtn').textContent=ar?'انسخ رسالة الطلب':'Copy order message';
-  $('closeBtn').textContent=ar?'كمّل تصفح':'Keep browsing';
-  $('orderOut').textContent=ar?('بدي خدمة '+d[0]+'. هاد شرح شغلي والموعد اللي بدي ياه: '):('I need '+d[0]+' help. Here is my project and deadline: ');
-  document.querySelector('.order-details').open=false;
+  currentItem=d[0]+(ar?' (خدمة)':' (service)');paintOrderForm();
   $('modal').classList.add('open');document.body.style.overflow='hidden';
 }
 document.querySelectorAll('.row[data-service]').forEach(row=>{
@@ -936,11 +979,7 @@ function openProduct(card){
   $('feat2').textContent=ar?'استعمل نفس التصميم مرة بعد مرة.':'Use the same design again for new posts or events.';
   $('feat3t').textContent=ar?'دفع بسيط':'Simple payment';
   $('feat3').textContent=ar?'USDT أو USDC أو رابط بطاقة، بالاتفاق قبل التسليم.':'USDT, USDC or a card payment link, agreed before delivery.';
-  $('orderSummary').textContent=ar?'شوف رسالة الطلب الجاهزة':'See the ready order message';
-  $('copyBtn').textContent=ar?'انسخ رسالة الطلب':'Copy order message';
-  $('closeBtn').textContent=ar?'كمّل تصفح':'Keep browsing';
-  $('orderOut').textContent=ar?('بدي اطلب: '+name+'. ابعتلي تفاصيل الدفع (USDT أو USDC أو رابط بطاقة).'):('I want to order: '+name+'. Please send payment details (USDT, USDC or card link).');
-  document.querySelector('.order-details').open=false;
+  currentItem=name+' (Canva template)';paintOrderForm();
   $('modal').classList.add('open');
   document.body.style.overflow='hidden';
 }
@@ -950,7 +989,7 @@ document.querySelectorAll('.prod').forEach(card=>{
   card.addEventListener('click',e=>{if(!e.target.closest('.order-btn'))openProduct(card)});
   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProduct(card)}});
 });
-function copyOrder(){let t=$('orderOut').textContent;
+function copyOrder(){let t=orderText();$('orderOut').textContent=t;
   if(navigator.clipboard)navigator.clipboard.writeText(t);
   toast(ar?'اننسخت رسالة الطلب':'Order message copied')}
 function closeModal(){$('modal').classList.remove('open');document.body.style.overflow=''}
@@ -980,7 +1019,7 @@ function botAnswer(q){
   if(has('pay','payment','usdt','usdc','card','price','cost','دفع','بدفع','سعر','بطاقة'))
     return arabic?'الدفع بـUSDT أو USDC أو رابط دفع بالبطاقة. السعر والنطاق والموعد بينتفق عليهن كتابة قبل بدء الشغل أو التسليم.':'Payment is by USDT, USDC or a card payment link. Price, scope and deadline are agreed in writing before work or delivery.';
   if(has('order','buy','template','canva','طلب','بطلب','قالب','كانفا','اشتري'))
-    return arabic?'اختار أي قالب من قسم القوالب واضغط عليه. بتفتح نافذة فيها التفاصيل وزر نسخ رسالة الطلب، وبعدها راسلنا بالإيميل.':'Pick any template in the templates section and tap it. A window opens with the details and a button to copy the order message, then email us.';
+    return arabic?'اختار أي قالب أو خدمة واضغط عليها. بتفتح نافذة فيها نموذج طلب: اسمك وإيميلك وتفاصيلك، وبعدين اضغط ابعت طلبي.':'Pick any template or service and tap it. An order form opens: your name, email and details, then press Send my order.';
   if(has('design','logo','social','تصميم','شعار','سوشال'))
     return arabic?'خدمة التصميم بتشمل قوالب سوشيال ميديا وهوية بصرية بسيطة وملفات Canva قابلة للتحرير. اضغط قسم التصميم بالموقع للتفاصيل.':'Design covers social media templates, simple brand visuals and editable Canva files. Tap the Design service on the page for details.';
   if(has('writ','seo','translat','article','كتابة','ترجمة','مقال'))
