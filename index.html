@@ -732,7 +732,10 @@ window.postProject=e=>{e.preventDefault();db.jobs.unshift({id:'j'+Date.now(),tit
 window.createOrder=e=>{e.preventDefault();let o={id:'FK-'+Date.now().toString().slice(-6),name:document.getElementById('odName').value,
  amt:document.getElementById('odAmt').value,pay:document.getElementById('odPay').value,status:'Awaiting confirmation'};
  db.orders.unshift(o);save();renderAll();
- location.href='mailto:hadihamed519@gmail.com?subject='+encodeURIComponent('FreelanceKit order '+o.id)+'&body='+encodeURIComponent('Order: '+o.name+'\nAmount: $'+o.amt+'\nPayment: '+o.pay+'\nPlease confirm scope, deadline and payment instructions in writing.');
+ sendViaFormSubmit('FreelanceKit order '+o.id,{order:o.name,amount:'$'+o.amt,payment:o.pay,
+  message:'Please confirm scope, deadline and payment instructions in writing.'})
+  .then(()=>alert('Order sent. Confirmation comes by email before any payment.'))
+  .catch(()=>{location.href='mailto:hadihamed519@gmail.com?subject='+encodeURIComponent('FreelanceKit order '+o.id)+'&body='+encodeURIComponent('Order: '+o.name+'\nAmount: $'+o.amt+'\nPayment: '+o.pay+'\nPlease confirm scope, deadline and payment instructions in writing.')});
  return false};
 window.markPaid=id=>{let o=db.orders.find(x=>x.id===id);if(o)o.status='Payment sent, awaiting verification';save();renderAll()};
 window.joinPlat=e=>{e.preventDefault();db.user={name:document.getElementById('auName').value,email:document.getElementById('auEmail').value,
@@ -836,7 +839,7 @@ renderAll();
       </div>
       <form class="order-form" id="orderForm" onsubmit="return submitOrder(event)">
         <h4 id="orderFormTitle">Order this now</h4>
-        <p class="hint" id="orderFormHint">Fill this in and press send. Your email app opens with the order ready, just press send there too.</p>
+        <p class="hint" id="orderFormHint">Fill this in and press send. Your order goes straight to FreelanceKit, no email app needed.</p>
         <div class="order-grid">
           <div><label id="lblName" for="ordName">Your name</label><input id="ordName" required autocomplete="name" placeholder="Your name"></div>
           <div><label id="lblEmail" for="ordEmail">Your email</label><input id="ordEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
@@ -908,7 +911,7 @@ const SERVICES={
 let currentItem='';
 function paintOrderForm(){
   $('orderFormTitle').textContent=ar?'اطلب هلأ':'Order this now';
-  $('orderFormHint').textContent=ar?'عبّي هالنموذج واضغط إرسال. بيفتح تطبيق الإيميل والطلب جاهز، واضغط إرسال هناك كمان.':'Fill this in and press send. Your email app opens with the order ready, just press send there too.';
+  $('orderFormHint').textContent=ar?'عبّي هالنموذج واضغط إرسال. بيفتح تطبيق الإيميل والطلب جاهز، واضغط إرسال هناك كمان.':'Fill this in and press send. Your order goes straight to FreelanceKit, no email app needed.';
   $('lblName').textContent=ar?'اسمك':'Your name';$('ordName').placeholder=ar?'اسمك':'Your name';
   $('lblEmail').textContent=ar?'إيميلك':'Your email';
   $('lblDetails').textContent=ar?'شو بدك بالضبط؟':'What do you need?';
@@ -928,11 +931,28 @@ function orderText(){
     (ar?'التفاصيل:\n':'Details:\n')+d+'\n\n'+
     (ar?'بانتظار تأكيد النطاق والسعر والموعد كتابة قبل البدء.':'Please confirm scope, price and deadline in writing before starting.');
 }
-function submitOrder(ev){
+async function sendViaFormSubmit(subject,fields){
+  const r=await fetch('https://formsubmit.co/ajax/hadihamed519@gmail.com',{method:'POST',signal:AbortSignal.timeout(20000),
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({_subject:subject,_template:'table',_captcha:'false',...fields})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.success===false||d.success==='false')throw new Error(d.message||'send failed');
+  return d;
+}
+async function submitOrder(ev){
   ev.preventDefault();
   const subject=(ar?'طلب FreelanceKit: ':'FreelanceKit order: ')+currentItem;
-  window.location.href='mailto:hadihamed519@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(orderText());
-  toast(ar?'فتحنا الإيميل والطلب جاهز، اضغط إرسال هناك':'Email opened with your order ready, press send there');
+  const btn=$('sendBtn');btn.disabled=true;btn.textContent=ar?'عم نبعت...':'Sending...';
+  try{
+    await sendViaFormSubmit(subject,{order:currentItem,name:$('ordName').value.trim(),
+      email:$('ordEmail').value.trim(),payment:$('ordPay').value,details:$('ordDetails').value.trim(),
+      message:orderText()});
+    toast(ar?'وصل طلبك، منرد عليك بالإيميل قريباً':'Order sent. We will reply by email soon.');
+    ev.target.reset();closeModal();
+  }catch(e){
+    toast(ar?'ما مشي الإرسال المباشر، فتحنا الإيميل بدلاً':'Direct send failed, opening your email instead');
+    window.location.href='mailto:hadihamed519@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(orderText());
+  }finally{btn.disabled=false;paintOrderForm()}
   return false;
 }
 function openService(row){
