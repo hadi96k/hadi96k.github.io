@@ -120,7 +120,7 @@ small.note{color:var(--mut);font-size:12.5px;display:block;margin-top:8px}
 
 /* services rows */
 .rows{border-top:1.5px solid var(--ink)}
-.row{display:grid;grid-template-columns:64px 1fr 1.2fr auto;gap:20px;align-items:center;padding:26px 6px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.row{cursor:pointer}.row:hover{background:rgba(228,87,46,.06)}.row:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.copy-result{margin-top:10px;padding:10px 14px;border:1.5px solid var(--line);border-radius:11px;background:transparent;color:inherit;font:inherit;font-weight:820;cursor:pointer}.copy-result:hover{border-color:var(--accent);color:var(--accent-d)}.row{display:grid;grid-template-columns:64px 1fr 1.2fr auto;gap:20px;align-items:center;padding:26px 6px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
 .row:hover{background:rgba(255,253,247,.75);padding-inline-start:16px}
 .row .icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);transition:.3s}
 .row:hover .icon{background:var(--sea);transform:rotate(-6deg) scale(1.05)}
@@ -142,7 +142,7 @@ small.note{color:var(--mut);font-size:12.5px;display:block;margin-top:8px}
 .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.prod:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--shadow)}
+.prod{cursor:pointer}.prod:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--shadow)}.prod:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .cover{height:138px;border-radius:13px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:15px}
 .cover span{font-size:58px;font-weight:950;line-height:1;transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
 .prod:hover .cover span{transform:scale(1.18) rotate(-5deg)}
@@ -175,7 +175,19 @@ footer .logo{justify-content:center;margin:0 0 10px;color:var(--ink)}
 /* order modal */
 .modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:20px;background:rgba(16,35,31,.55);backdrop-filter:blur(6px)}
 .modal.open{display:grid}
-.modal-card{background:var(--card);border-radius:22px;max-width:480px;width:100%;padding:28px;box-shadow:var(--shadow);animation:pop .35s cubic-bezier(.2,.9,.3,1.25)}
+.modal-card{background:var(--card);border-radius:26px;max-width:680px;width:100%;max-height:92vh;overflow:auto;padding:0;box-shadow:var(--shadow);animation:pop .35s cubic-bezier(.2,.9,.3,1.25);position:relative}
+.modal-x{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:rgba(16,35,31,.72);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.modal-cover{height:230px;display:grid;place-items:center;position:relative;overflow:hidden}
+.modal-cover span{font-size:104px;font-weight:950;line-height:1;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+.modal-cover svg{position:absolute;inset:auto 0 0;width:100%;height:92px}
+.modal-body{padding:26px 28px 28px}
+.modal-kicker{display:inline-flex;padding:6px 11px;border-radius:999px;background:var(--paper2);color:var(--accent-d);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.modal-features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.modal-features div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px;font-size:13.5px;font-weight:750;color:var(--ink2)}
+.modal-features b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+.order-details{margin:16px 0;border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:#fff}
+.order-details summary{cursor:pointer;font-weight:850}
+@media(max-width:560px){.modal{padding:10px}.modal-cover{height:180px}.modal-cover span{font-size:82px}.modal-body{padding:22px 20px}.modal-features{grid-template-columns:1fr}}
 @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}}
 .modal-card h3{font-size:21px;letter-spacing:-.015em;margin-bottom:8px}
 .modal-card p{color:var(--ink2);font-size:15px}
@@ -329,6 +341,26 @@ section>*{position:relative;z-index:1}
 footer{padding:38px 0 34px}
 @media(max-width:560px){section{padding-top:42px}section::before{inset:10px -8px 0;border-radius:26px}}
 @media(prefers-reduced-motion:reduce){.reveal.in{animation:none}}
+
+/* support bot */
+.support-fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:95;display:flex;align-items:center;gap:9px;padding:14px 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 18px 38px -12px rgba(228,87,46,.75);transition:.25s}
+.support-fab:hover{transform:translateY(-3px)}
+.support-panel{position:fixed;bottom:86px;inset-inline-end:20px;z-index:96;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.support-panel.open{display:flex;animation:pop .35s cubic-bezier(.2,.9,.3,1.25)}
+.support-head{background:var(--sea);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.support-head b{font-size:17px}.support-head span{display:block;font-size:12.5px;color:#b9d2c9;font-weight:650}
+.support-head button{border:0;background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.support-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.5}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-end-start-radius:5px}
+.msg.me{background:var(--accent);color:#fff;align-self:flex-end;border-end-end-radius:5px}
+.support-quick{display:flex;gap:7px;flex-wrap:wrap;padding:10px 14px;background:var(--paper)}
+.support-quick button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.support-form{display:flex;gap:9px;padding:13px;border-top:1px solid var(--line);background:#fff}
+.support-form input{flex:1;border-radius:999px}
+.support-form button{border:0;border-radius:999px;background:var(--ink);color:var(--paper);padding:0 18px;font:inherit;font-weight:900;cursor:pointer}
+.support-mail{display:block;text-align:center;padding:11px;background:var(--paper2);color:var(--ink);font-weight:900;text-decoration:none}
+@media(max-width:560px){.support-fab{bottom:16px;inset-inline-end:16px;padding:13px 17px}.support-panel{bottom:78px;inset-inline-end:16px}}
 </style>
 </head>
 <body>
@@ -444,7 +476,7 @@ footer{padding:38px 0 34px}
       <label data-en="Billable hours per month" data-ar="ساعات الشغل بالشهر">Billable hours per month</label><input id="hours" type="number" value="80">
       <label data-en="Extra costs %" data-ar="تكاليف إضافية ٪">Extra costs %</label><input id="cost" type="number" value="20">
       <button class="tool-btn" onclick="rate()" data-en="Calculate my rate" data-ar="احسب سعري">Calculate my rate</button>
-      <p class="out" id="rateOut"></p>
+      <p class="out" id="rateOut"></p><button class="copy-result" onclick="copyResult(\'rateOut\')" data-en="Copy result" data-ar="انسخ النتيجة">Copy result</button>
     </article>
 
     <article class="tool mid reveal">
@@ -456,7 +488,7 @@ footer{padding:38px 0 34px}
       <label data-en="Work" data-ar="الشغل">Work</label><input id="invWork" placeholder="Design work">
       <label data-en="Amount (USD)" data-ar="المبلغ (دولار)">Amount (USD)</label><input id="invAmt" type="number" value="65">
       <button class="tool-btn" onclick="invoice()" data-en="Make invoice" data-ar="اعمل الفاتورة">Make invoice</button>
-      <pre class="out" id="invOut"></pre>
+      <pre class="out" id="invOut"></pre><button class="copy-result" onclick="copyResult(\'invOut\')" data-en="Copy result" data-ar="انسخ النتيجة">Copy result</button>
     </article>
 
     <article class="tool sm reveal">
@@ -465,7 +497,7 @@ footer{padding:38px 0 34px}
       <p data-en="Words and characters, counted as you paste." data-ar="كلمات وأحرف، بينعدّوا وانت عم تلصق.">Words and characters, counted as you paste.</p>
       <label data-en="Your text" data-ar="نصك">Your text</label>
       <textarea id="words" rows="5" placeholder="Paste your text here" oninput="countWords()"></textarea>
-      <p class="out" id="wordOut"></p>
+      <p class="out" id="wordOut"></p><button class="copy-result" onclick="copyResult(\'wordOut\')" data-en="Copy result" data-ar="انسخ النتيجة">Copy result</button>
     </article>
 
     <article class="tool sm reveal">
@@ -476,7 +508,7 @@ footer{padding:38px 0 34px}
       <label data-en="From" data-ar="من">From</label><select id="from"><option>USD</option><option>EUR</option><option>GBP</option></select>
       <label data-en="To" data-ar="إلى">To</label><select id="to"><option>EUR</option><option>USD</option><option>GBP</option></select>
       <button class="tool-btn" onclick="convert()" data-en="Convert" data-ar="حوّل">Convert</button>
-      <p class="out" id="convOut"></p>
+      <p class="out" id="convOut"></p><button class="copy-result" onclick="copyResult(\'convOut\')" data-en="Copy result" data-ar="انسخ النتيجة">Copy result</button>
       <small class="note" data-en="Rough guide rates only. Check a live rate before you send money." data-ar="أسعار تقريبية بس. شيّك السعر الحي قبل ما تبعت مصاري.">Rough guide rates only. Check a live rate before you send money.</small>
     </article>
 
@@ -486,7 +518,7 @@ footer{padding:38px 0 34px}
       <p data-en="Strong passwords, made on your device with real randomness." data-ar="كلمات سر قوية، بتنعمل بجهازك بعشوائية حقيقية.">Strong passwords, made on your device with real randomness.</p>
       <label data-en="Length" data-ar="الطول">Length</label><input id="plen" type="number" value="16" min="8" max="64">
       <button class="tool-btn" onclick="genPass()" data-en="Generate" data-ar="ولّد">Generate</button>
-      <p class="out" id="passOut"></p>
+      <p class="out" id="passOut"></p><button class="copy-result" onclick="copyResult(\'passOut\')" data-en="Copy result" data-ar="انسخ النتيجة">Copy result</button>
       <small class="note" data-en="Made in your browser. Nothing is sent anywhere." data-ar="بينعمل بمتصفحك. ما بيروح لأي مكان.">Made in your browser. Nothing is sent anywhere.</small>
     </article>
   </div>
@@ -496,19 +528,19 @@ footer{padding:38px 0 34px}
   <h2 class="reveal" data-en="Help you can hire by text." data-ar="مساعدة بتستأجرها بالنص.">Help you can hire by text.</h2>
   <p class="sub reveal" data-en="FreelanceKit services are remote and by text only. No calls, no meetings. Scope, price and deadline are agreed in writing before work starts." data-ar="خدمات FreelanceKit عن بعد وبالنص بس. بلا مكالمات وبلا اجتماعات. النطاق والسعر والموعد بينتفق عليهن كتابة قبل بدء الشغل.">FreelanceKit services are remote and by text only. No calls, no meetings. Scope, price and deadline are agreed in writing before work starts.</p>
   <div class="rows">
-    <div class="row reveal">
+    <div class="row reveal" data-service="design">
       <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="4" stroke="#e4572e" stroke-width="2"/><rect x="12" y="12" width="8" height="8" rx="2" stroke="#175e54" stroke-width="2"/><path d="M15 4l3 5H12l3-5Z" stroke="#d9a441" stroke-width="2" stroke-linejoin="round"/></svg></div>
       <h3 data-en="Design" data-ar="تصميم">Design</h3>
       <p data-en="Social media templates, simple brand visuals and editable Canva files you can reuse every week." data-ar="قوالب سوشيال ميديا وهوية بصرية بسيطة وملفات Canva قابلة للتحرير وإعادة الاستخدام كل أسبوع.">Social media templates, simple brand visuals and editable Canva files you can reuse every week.</p>
       <span class="tag">Canva</span>
     </div>
-    <div class="row reveal">
+    <div class="row reveal" data-service="writing">
       <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18l-4 1Z" stroke="#175e54" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 6.5l3 3" stroke="#e4572e" stroke-width="2"/></svg></div>
       <h3 data-en="Writing, SEO and translation" data-ar="كتابة وSEO وترجمة">Writing, SEO and translation</h3>
       <p data-en="Articles, product text and Arabic to English translation, written for real readers first." data-ar="مقالات ونصوص منتجات وترجمة عربي إنجليزي، مكتوبة لقارئ حقيقي أولاً.">Articles, product text and Arabic to English translation, written for real readers first.</p>
       <span class="tag">AR / EN</span>
     </div>
-    <div class="row reveal">
+    <div class="row reveal" data-service="accounting">
       <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="#175e54" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="9" r="2" fill="#d9a441"/></svg></div>
       <h3 data-en="Accounting support" data-ar="دعم محاسبي">Accounting support</h3>
       <p data-en="Spreadsheets, invoicing help and tidy records for small businesses that need order, not software." data-ar="جداول وفواتير وسجلات مرتبة لمشاريع صغيرة بدها نظام، مو برامج معقدة.">Spreadsheets, invoicing help and tidy records for small businesses that need order, not software.</p>
@@ -594,14 +626,51 @@ footer{padding:38px 0 34px}
 </footer>
 </div>
 
+
+<button class="support-fab" id="supportFab" onclick="toggleSupport()" aria-label="Support">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+  <span data-en="Support" data-ar="الدعم">Support</span>
+</button>
+<div class="support-panel" id="supportPanel" role="dialog" aria-label="FreelanceKit support">
+  <div class="support-head">
+    <div><b data-en="FreelanceKit Support" data-ar="دعم FreelanceKit">FreelanceKit Support</b><span data-en="Ask about templates, services or payment" data-ar="اسأل عن القوالب أو الخدمات أو الدفع">Ask about templates, services or payment</span></div>
+    <button onclick="toggleSupport()" aria-label="Close">×</button>
+  </div>
+  <div class="support-msgs" id="supportMsgs"></div>
+  <div class="support-quick">
+    <button onclick="askBot(this)" data-en="How do I order?" data-ar="كيف بطلب؟">How do I order?</button>
+    <button onclick="askBot(this)" data-en="How can I pay?" data-ar="كيف بدفع؟">How can I pay?</button>
+    <button onclick="askBot(this)" data-en="What services do you offer?" data-ar="شو الخدمات؟">What services do you offer?</button>
+    <button onclick="askBot(this)" data-en="Are the tools free?" data-ar="الأدوات مجانية؟">Are the tools free?</button>
+  </div>
+  <a class="support-mail" href="mailto:hadihamed519@gmail.com?subject=FreelanceKit%20support" data-en="Email FreelanceKit" data-ar="راسل FreelanceKit بالإيميل">Email FreelanceKit</a>
+  <form class="support-form" onsubmit="return sendSupport(event)">
+    <input id="supportInput" placeholder="Ask anything..." autocomplete="off">
+    <button type="submit" data-en="Send" data-ar="ابعت">Send</button>
+  </form>
+</div>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-card">
-    <h3 id="modalTitle" data-en="Your order text is ready" data-ar="نص طلبك جاهز">Your order text is ready</h3>
-    <p data-en="Copy the order text and send it to FreelanceKit. Payment can be USDT, USDC or a card link." data-ar="انسخ نص الطلب وابعتو لـFreelanceKit. الدفع ممكن USDT أو USDC أو رابط بطاقة.">Copy the order text and send it to FreelanceKit. Payment can be USDT, USDC or a card link.</p>
-    <div class="order-text" id="orderOut"></div>
-    <div class="modal-actions">
-      <button class="btn-copy" onclick="copyOrder()" data-en="Copy order text" data-ar="انسخ نص الطلب">Copy order text</button>
-      <button class="btn-close" onclick="closeModal()" data-en="Close" data-ar="سكّر">Close</button>
+    <button class="modal-x" onclick="closeModal()" aria-label="Close">×</button>
+    <div class="modal-cover" id="modalCover"></div>
+    <div class="modal-body">
+      <span class="modal-kicker" id="modalCat">Canva template</span>
+      <h3 id="modalTitle">Template</h3>
+      <p id="modalDesc"></p>
+      <div class="modal-features">
+        <div><b id="feat1t">Fully editable</b><span id="feat1">Change the text, colors and photos in Canva.</span></div>
+        <div><b id="feat2t">Made to reuse</b><span id="feat2">Use the same design again for new posts or events.</span></div>
+        <div><b id="feat3t">Simple payment</b><span id="feat3">USDT, USDC or a card payment link, agreed before delivery.</span></div>
+      </div>
+      <details class="order-details">
+        <summary id="orderSummary">See the ready order message</summary>
+        <div class="order-text" id="orderOut"></div>
+      </details>
+      <div class="modal-actions">
+        <button class="btn-copy" id="copyBtn" onclick="copyOrder()">Copy order message</button>
+        <button class="btn-close" id="closeBtn" onclick="closeModal()">Keep browsing</button>
+      </div>
     </div>
   </div>
 </div>
@@ -645,6 +714,40 @@ function genPass(){let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23
   let len=Math.max(8,Math.min(64,+$('plen').value||16)),buf=new Uint32Array(len);crypto.getRandomValues(buf);
   $('passOut').textContent=[...buf].map(n=>chars[n%chars.length]).join('')}
 
+function copyResult(id){let t=$(id).textContent.trim();
+  if(!t){toast(ar?'شغّل الأداة أولاً':'Run the tool first');return}
+  if(navigator.clipboard)navigator.clipboard.writeText(t);
+  toast(ar?'اننسخت النتيجة':'Result copied')}
+const SERVICES={
+ design:{en:['Design','Social media templates, simple brand visuals and editable Canva files you can reuse every week.','Templates','Editable Canva files, made to reuse.','Brand look','Colors and type matched to your business.','By text','Brief, price and deadline agreed in writing.'],
+ ar:['تصميم','قوالب سوشيال ميديا وهوية بصرية بسيطة وملفات Canva قابلة للتحرير وإعادة الاستخدام كل أسبوع.','قوالب','ملفات Canva قابلة للتحرير وإعادة الاستخدام.','شكل العلامة','ألوان وخطوط بتناسب شغلك.','بالنص','الطلب والسعر والموعد بينتفق عليهن كتابة.']},
+ writing:{en:['Writing, SEO and translation','Articles, product text and Arabic to English translation, written for real readers first.','Articles','Clear writing people actually finish.','SEO','Headings and search intent handled properly.','AR / EN','Arabic and English, natural in both.'],
+ ar:['كتابة وSEO وترجمة','مقالات ونصوص منتجات وترجمة عربي إنجليزي، مكتوبة لقارئ حقيقي أولاً.','مقالات','كتابة واضحة بينقرأ لآخرها.','SEO','عناوين ونية بحث مضبوطة.','عربي / إنجليزي','طبيعي باللغتين.']},
+ accounting:{en:['Accounting support','Spreadsheets, invoicing help and tidy records for small businesses that need order, not software.','Sheets','Clean spreadsheets you can follow.','Invoices','Simple invoicing help and records.','Order','Tidy files, ready when you need them.'],
+ ar:['دعم محاسبي','جداول وفواتير وسجلات مرتبة لمشاريع صغيرة بدها نظام، مو برامج معقدة.','جداول','جداول نظيفة وسهلة المتابعة.','فواتير','مساعدة بسيطة بالفواتير والسجلات.','نظام','ملفات مرتبة وجاهزة وقت الحاجة.']}};
+function openService(row){
+  const d=SERVICES[row.dataset.service][ar?'ar':'en'];
+  $('modalCover').style.background='linear-gradient(140deg,#0e3a34,#175e54)';
+  $('modalCover').style.color='#f6f1e7';
+  $('modalCover').innerHTML='<span>'+d[0].slice(0,1)+'</span>';
+  $('modalCat').textContent=ar?'خدمة FreelanceKit':'FreelanceKit service';
+  $('modalTitle').textContent=d[0];$('modalDesc').textContent=d[1];
+  $('feat1t').textContent=d[2];$('feat1').textContent=d[3];
+  $('feat2t').textContent=d[4];$('feat2').textContent=d[5];
+  $('feat3t').textContent=d[6];$('feat3').textContent=d[7];
+  $('orderSummary').textContent=ar?'شوف رسالة الطلب الجاهزة':'See the ready order message';
+  $('copyBtn').textContent=ar?'انسخ رسالة الطلب':'Copy order message';
+  $('closeBtn').textContent=ar?'كمّل تصفح':'Keep browsing';
+  $('orderOut').textContent=ar?('بدي خدمة '+d[0]+'. هاد شرح شغلي والموعد اللي بدي ياه: '):('I need '+d[0]+' help. Here is my project and deadline: ');
+  document.querySelector('.order-details').open=false;
+  $('modal').classList.add('open');document.body.style.overflow='hidden';
+}
+document.querySelectorAll('.row[data-service]').forEach(row=>{
+  row.tabIndex=0;row.setAttribute('role','button');
+  row.addEventListener('click',()=>openService(row));
+  row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openService(row)}});
+});
+rate();invoice();countWords();convert();genPass();
 /* store */
 function setCat(btn){curCat=btn.dataset.cat;
   document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===btn));filterP()}
@@ -653,19 +756,89 @@ function filterP(){let q=$('search').value.toLowerCase(),shown=0;
     let ok=(curCat==='all'||c.dataset.cat===curCat)&&c.textContent.toLowerCase().includes(q);
     c.style.display=ok?'':'none';if(ok)shown++});
   $('empty').style.display=shown?'none':'block'}
-function order(b){
-  let t=ar?('بدي اطلب: '+b.dataset.name+'. ابعتلي تفاصيل الدفع (USDT أو USDC أو رابط بطاقة).')
-          :('I want to order: '+b.dataset.name+'. Please send payment details (USDT, USDC or card link).');
-  $('orderOut').textContent=t;$('modal').classList.add('open');
+const CATNAMES={invitations:['Invitations','دعوات'],social:['Social media','سوشال ميديا'],business:['Business','أعمال'],logos:['Logos','شعارات'],menus:['Menus','منيوهات'],planners:['Planners','مخططات'],resumes:['Resumes','سير ذاتية'],other:['Templates','قوالب']};
+function openProduct(card){
+  const name=card.querySelector('h3').textContent.trim();
+  const cover=card.querySelector('.cover');
+  const cat=card.dataset.cat||'other';
+  $('modalCover').style.background=cover.style.background;
+  $('modalCover').style.color=cover.style.color;
+  $('modalCover').innerHTML=cover.innerHTML;
+  $('modalCat').textContent=(CATNAMES[cat]?CATNAMES[cat][ar?1:0]:cat)+' · Canva';
+  $('modalTitle').textContent=name;
+  $('modalDesc').textContent=ar?'قالب Canva قابل للتحرير بالكامل. غيّر النصوص والألوان والصور وخليه على ذوق علامتك، وبعدين نزّلو جاهز للنشر أو الطباعة.':'A fully editable Canva template. Change the words, colors and photos to match your brand, then download it ready to post or print.';
+  $('feat1t').textContent=ar?'قابل للتحرير':'Fully editable';
+  $('feat1').textContent=ar?'غيّر النص والألوان والصور بـCanva.':'Change the text, colors and photos in Canva.';
+  $('feat2t').textContent=ar?'بينعاد استعمالو':'Made to reuse';
+  $('feat2').textContent=ar?'استعمل نفس التصميم مرة بعد مرة.':'Use the same design again for new posts or events.';
+  $('feat3t').textContent=ar?'دفع بسيط':'Simple payment';
+  $('feat3').textContent=ar?'USDT أو USDC أو رابط بطاقة، بالاتفاق قبل التسليم.':'USDT, USDC or a card payment link, agreed before delivery.';
+  $('orderSummary').textContent=ar?'شوف رسالة الطلب الجاهزة':'See the ready order message';
+  $('copyBtn').textContent=ar?'انسخ رسالة الطلب':'Copy order message';
+  $('closeBtn').textContent=ar?'كمّل تصفح':'Keep browsing';
+  $('orderOut').textContent=ar?('بدي اطلب: '+name+'. ابعتلي تفاصيل الدفع (USDT أو USDC أو رابط بطاقة).'):('I want to order: '+name+'. Please send payment details (USDT, USDC or card link).');
+  document.querySelector('.order-details').open=false;
+  $('modal').classList.add('open');
+  document.body.style.overflow='hidden';
 }
+function order(b){openProduct(b.closest('.prod'))}
+document.querySelectorAll('.prod').forEach(card=>{
+  card.tabIndex=0;card.setAttribute('role','button');
+  card.addEventListener('click',e=>{if(!e.target.closest('.order-btn'))openProduct(card)});
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProduct(card)}});
+});
 function copyOrder(){let t=$('orderOut').textContent;
   if(navigator.clipboard)navigator.clipboard.writeText(t);
-  toast(ar?'اننسخ نص الطلب':'Order text copied');closeModal()}
-function closeModal(){$('modal').classList.remove('open')}
+  toast(ar?'اننسخت رسالة الطلب':'Order message copied')}
+function closeModal(){$('modal').classList.remove('open');document.body.style.overflow=''}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function toast(msg){let x=$('toast');x.textContent=msg;x.classList.add('show');
   setTimeout(()=>x.classList.remove('show'),1900)}
+
+
+/* support bot */
+let supportStarted=false;
+function botSay(text,me){
+  let d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.textContent=text;
+  $('supportMsgs').appendChild(d);$('supportMsgs').scrollTop=$('supportMsgs').scrollHeight;
+}
+function toggleSupport(){
+  let p=$('supportPanel');p.classList.toggle('open');
+  if(p.classList.contains('open')){
+    if(!supportStarted){supportStarted=true;
+      botSay(ar?'أهلاً فيك بـFreelanceKit. اسألني عن القوالب أو الخدمات أو الدفع أو الأدوات.':'Welcome to FreelanceKit. Ask me about templates, services, payment or the free tools.');}
+    setTimeout(()=>$('supportInput').focus(),80);
+  }
+}
+function botAnswer(q){
+  let t=q.toLowerCase(), arabic=/[\u0600-\u06FF]/.test(q)||ar;
+  const has=(...ws)=>ws.some(w=>t.includes(w));
+  if(has('pay','payment','usdt','usdc','card','price','cost','دفع','بدفع','سعر','بطاقة'))
+    return arabic?'الدفع بـUSDT أو USDC أو رابط دفع بالبطاقة. السعر والنطاق والموعد بينتفق عليهن كتابة قبل بدء الشغل أو التسليم.':'Payment is by USDT, USDC or a card payment link. Price, scope and deadline are agreed in writing before work or delivery.';
+  if(has('order','buy','template','canva','طلب','بطلب','قالب','كانفا','اشتري'))
+    return arabic?'اختار أي قالب من قسم القوالب واضغط عليه. بتفتح نافذة فيها التفاصيل وزر نسخ رسالة الطلب، وبعدها راسلنا بالإيميل.':'Pick any template in the templates section and tap it. A window opens with the details and a button to copy the order message, then email us.';
+  if(has('design','logo','social','تصميم','شعار','سوشال'))
+    return arabic?'خدمة التصميم بتشمل قوالب سوشيال ميديا وهوية بصرية بسيطة وملفات Canva قابلة للتحرير. اضغط قسم التصميم بالموقع للتفاصيل.':'Design covers social media templates, simple brand visuals and editable Canva files. Tap the Design service on the page for details.';
+  if(has('writ','seo','translat','article','كتابة','ترجمة','مقال'))
+    return arabic?'منقدم كتابة وSEO وترجمة عربي إنجليزي. ابعت موضوعك والموعد، وبيتفق عالسعر كتابة قبل البدء.':'We offer writing, SEO and Arabic to English translation. Send your topic and deadline, and the price is agreed in writing before starting.';
+  if(has('account','sheet','invoice','محاسب','فاتورة','جدول'))
+    return arabic?'الدعم المحاسبي بيشمل جداول وفواتير وسجلات مرتبة للمشاريع الصغيرة، وكل الشغل عن بعد وبالنص.':'Accounting support covers spreadsheets, invoicing help and tidy records for small businesses, all remote and by text.';
+  if(has('tool','free','calculator','password','أداة','أدوات','مجاني','حاسبة'))
+    return arabic?'الأدوات الخمس مجانية وبتشتغل بمتصفحك: حاسبة أسعار، فواتير، عد كلمات، محول عملات ومولد كلمات سر.':'The five tools are free and run in your browser: rate calculator, invoice maker, word counter, currency converter and password generator.';
+  if(has('service','offer','خدمات','بتقدموا','شو في'))
+    return arabic?'خدماتنا: تصميم، كتابة وSEO وترجمة، ودعم محاسبي. كلها عن بعد وبالنص بس، بلا مكالمات.':'Our services are design, writing with SEO and translation, and accounting support. All remote and by text only, no calls.';
+  if(has('email','contact','human','إيميل','تواصل','بشري'))
+    return arabic?'فيك تراسلنا مباشرة من زر الإيميل تحت المحادثة، ومنرد عليك بالنص.':'You can email us directly with the email button below this chat, and we reply by text.';
+  if(has('hello','hi','hey','مرحبا','أهلا','سلام'))
+    return arabic?'أهلاً وسهلاً. بدك قالب، خدمة، ولا عندك سؤال عن الدفع؟':'Hello and welcome. Are you looking for a template, a service, or do you have a payment question?';
+  if(has('time','deliver','long','موعد','وقت','تسليم','قدي'))
+    return arabic?'الموعد بيتحدد حسب حجم الشغل وبيتفق عليه كتابة قبل البدء، فما في مفاجآت.':'Timing depends on the size of the job and is agreed in writing before starting, so there are no surprises.';
+  return arabic?'ما عندي جواب أكيد عن هاد. جرّب تسأل عن القوالب أو الخدمات أو الدفع، أو راسلنا بالإيميل من الزر تحت.':'I do not have a certain answer for that. Try asking about templates, services or payment, or email us with the button below.';
+}
+function askBot(btn){let q=btn.textContent.trim();botSay(q,true);setTimeout(()=>botSay(botAnswer(q)),350)}
+function sendSupport(e){e.preventDefault();let v=$('supportInput').value.trim();if(!v)return false;
+  $('supportInput').value='';botSay(v,true);setTimeout(()=>botSay(botAnswer(v)),350);return false}
 
 /* reveal + counters */
 let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 12% 0px'});
