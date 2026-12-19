@@ -280,6 +280,42 @@ footer{color:#8fa89e}footer .logo{color:#f4efe4}
 .btn-close{color:#f4efe4;border-color:rgba(244,239,228,.35)}
 @media(max-width:900px){.hero{min-height:calc(100dvh - 92px);padding:44px 22px 38px}.fc-chip{display:none}.fc-invoice{top:9%;inset-inline-end:5%}.fc-rate{bottom:auto;top:31%;inset-inline-end:5%}}
 @media(max-width:560px){h1{font-size:clamp(46px,14vw,68px)}.hero{padding-top:150px}.fc-invoice{width:44vw;padding:10px 12px;top:4%}.fc-rate{display:none}.hero-facts{gap:16px}}
+
+/* ===== Animated FreelanceKit logo opening: specialty tools in orbit ===== */
+.logo-intro{position:absolute;z-index:6;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden;background:radial-gradient(75% 70% at 50% 42%,rgba(10,44,39,.42),rgba(4,14,12,.86) 80%);animation:introExit .95s 2.55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes introExit{to{opacity:0;visibility:hidden;transform:scale(1.06)}}
+.logo-intro::before{content:"";position:absolute;width:min(76vmin,680px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,217,138,.34),rgba(228,87,46,.16) 38%,transparent 68%);filter:blur(8px);animation:introGlow 3.2s ease-in-out infinite}
+.logo-stage{position:relative;width:min(68vmin,540px);aspect-ratio:1;transform:translateY(-7%);animation:logoArrive 1.15s cubic-bezier(.16,1.25,.3,1) both}
+@keyframes logoArrive{0%{opacity:0;transform:translateY(-4%) scale(.55) rotate(-9deg)}62%{opacity:1;transform:translateY(-9%) scale(1.045) rotate(2deg)}100%{opacity:1;transform:translateY(-7%) scale(1) rotate(0)}}
+@keyframes introGlow{50%{transform:scale(1.14);opacity:.72}}
+.logo-ring{position:absolute;inset:7%;border:2px dashed rgba(255,217,138,.62);border-radius:50%;animation:orbitSpin 18s linear infinite}
+.logo-ring.r2{inset:17%;border-style:solid;border-color:rgba(244,239,228,.24);animation-duration:11s;animation-direction:reverse}
+.logo-ring::after{content:"";position:absolute;top:7%;left:16%;width:15px;height:15px;border-radius:50%;background:#ffd98a;box-shadow:0 0 26px #ffd98a}
+.logo-ring.r2::after{background:#ff7a4d;box-shadow:0 0 26px #ff7a4d;top:auto;bottom:8%;left:auto;right:13%}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.logo-emblem{position:absolute;inset:25%;display:grid;place-items:center;border-radius:29%;background:linear-gradient(145deg,rgba(255,253,247,.97),rgba(255,217,138,.92) 48%,rgba(228,87,46,.96));box-shadow:0 38px 90px -24px rgba(0,0,0,.78),inset 0 2px 0 #fff,inset 0 -18px 34px rgba(143,47,17,.28);transform:perspective(700px) rotateX(9deg) rotateY(-13deg);animation:emblemFloat 4.6s ease-in-out infinite}
+@keyframes emblemFloat{50%{transform:perspective(700px) rotateX(-4deg) rotateY(11deg) translateY(-13px)}}
+.logo-emblem svg{width:76%;height:76%;overflow:visible;filter:drop-shadow(0 12px 15px rgba(70,25,8,.28))}
+.logo-emblem .fk-f,.logo-emblem .fk-k{stroke-dasharray:220;stroke-dashoffset:220;animation:fkDraw 1.05s .18s cubic-bezier(.2,.8,.2,1) forwards}
+.logo-emblem .fk-k{animation-delay:.42s}
+@keyframes fkDraw{to{stroke-dashoffset:0}}
+.logo-word{position:absolute;left:50%;top:79%;transform:translateX(-50%);white-space:nowrap;color:#fff;font-weight:950;letter-spacing:.16em;font-size:clamp(13px,2.5vw,21px);text-shadow:0 8px 28px rgba(0,0,0,.65);animation:wordGlow 2.8s ease-in-out infinite}
+@keyframes wordGlow{50%{letter-spacing:.22em;text-shadow:0 0 28px rgba(255,217,138,.95)}}
+.skill-orbit{position:absolute;inset:0;animation:orbitSpin 22s linear infinite}
+.skill-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(6,24,20,.78);border:1px solid rgba(255,217,138,.5);color:#fff;font-weight:900;font-size:clamp(12px,2vw,16px);box-shadow:0 20px 42px -16px rgba(0,0,0,.8);backdrop-filter:blur(10px);animation:chipCounter 22s linear infinite}
+.skill-chip i{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#e4572e;font-style:normal;font-size:16px}
+.skill-chip.design{top:2%;left:50%;margin-left:-58px}
+.skill-chip.writing{right:5%;bottom:23%}
+.skill-chip.accounting{left:5%;bottom:23%}
+.skill-chip.writing i{background:#175e54}.skill-chip.accounting i{background:#d9a441;color:#10231f}
+@keyframes chipCounter{to{transform:rotate(-360deg)}}
+.logo-spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 18px #ffd98a;animation:sparkFly 2.6s ease-in-out infinite}
+.logo-spark:nth-child(1){left:13%;top:22%}.logo-spark:nth-child(2){right:12%;top:18%;animation-delay:.6s}.logo-spark:nth-child(3){left:20%;bottom:17%;animation-delay:1.1s}.logo-spark:nth-child(4){right:18%;bottom:13%;animation-delay:1.6s}
+@keyframes sparkFly{50%{transform:translateY(-28px) scale(1.8);opacity:.35}}
+.hero .scene{z-index:1}.hero>div:first-child{z-index:4;max-width:700px}h1{font-size:clamp(52px,8vw,96px)}
+@media(max-width:700px){.fc-invoice{display:none}.logo-stage{width:min(94vw,470px);transform:translateY(-10%)}@keyframes logoArrive{0%{opacity:0;transform:translateY(0) scale(.55) rotate(-9deg)}62%{opacity:1;transform:translateY(-12%) scale(1.04) rotate(2deg)}100%{opacity:1;transform:translateY(-10%) scale(1)}}.skill-chip{padding:8px 11px}.skill-chip i{width:25px;height:25px}.skill-chip.writing{right:0}.skill-chip.accounting{left:0}.logo-word{top:80%}}
+@media(prefers-reduced-motion:reduce){.logo-stage,.logo-emblem,.logo-ring,.skill-orbit,.skill-chip{animation:none!important}.logo-emblem .fk-f,.logo-emblem .fk-k{stroke-dashoffset:0}}
+
 </style>
 </head>
 <body>
@@ -312,6 +348,27 @@ footer{color:#8fa89e}footer .logo{color:#f4efe4}
       <div><b><span class="count" data-to="63">0</span></b><span data-en="editable templates" data-ar="قالب قابل للتحرير">editable templates</span></div>
       <div><b>2</b><span data-en="languages" data-ar="لغتين">languages</span></div>
       <div><b>$0</b><span data-en="to start" data-ar="للبداية">to start</span></div>
+    </div>
+  </div>
+
+
+  <div class="logo-intro" aria-hidden="true">
+    <span class="logo-spark"></span><span class="logo-spark"></span><span class="logo-spark"></span><span class="logo-spark"></span>
+    <div class="logo-stage">
+      <div class="logo-ring"></div><div class="logo-ring r2"></div>
+      <div class="skill-orbit">
+        <span class="skill-chip design"><i>✦</i><span data-en="Design" data-ar="تصميم">Design</span></span>
+        <span class="skill-chip writing"><i>✎</i><span data-en="Writing" data-ar="كتابة">Writing</span></span>
+        <span class="skill-chip accounting"><i>∑</i><span data-en="Accounting" data-ar="محاسبة">Accounting</span></span>
+      </div>
+      <div class="logo-emblem">
+        <svg viewBox="0 0 180 150" fill="none" aria-hidden="true">
+          <path class="fk-f" d="M28 132V20h58M28 76h46" stroke="#0e3a34" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="fk-k" d="M108 132V20M150 24l-42 45 46 63" stroke="#8f2f11" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="158" cy="132" r="10" fill="#0e3a34"/>
+        </svg>
+      </div>
+      <div class="logo-word">FREELANCEKIT</div>
     </div>
   </div>
 
@@ -716,7 +773,7 @@ if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: re
     /* sun disc + orbit ring */
     let sunBall=new THREE.Mesh(new THREE.SphereGeometry(1.15,32,32),
       new THREE.MeshStandardMaterial({color:0xd9a441,emissive:0x8a5d14,roughness:.35}));
-    sunBall.position.set(4.6,3.4,-3);world.add(sunBall);
+    sunBall.position.set(6.2,4.4,-4);sunBall.scale.setScalar(.78);world.add(sunBall);
     let ring=new THREE.Mesh(new THREE.TorusGeometry(5.6,.035,10,140),
       new THREE.MeshBasicMaterial({color:0xd9a441,transparent:true,opacity:.55}));
     ring.rotation.x=1.25;ring.position.y=.4;world.add(ring);
@@ -741,16 +798,109 @@ if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: re
     let dot=new THREE.Mesh(new THREE.SphereGeometry(.13,16,16),
       new THREE.MeshBasicMaterial({color:0xd9a441}));
     dot.position.set(0,.75,1.28);kit.add(dot);
-    kit.position.set(0,.15,0);kit.rotation.y=-.35;world.add(kit);
+
+    kit.position.set(mobile?0:3.45,mobile?-2.5:-2.0,-1.4);kit.scale.setScalar(mobile?.45:.5);kit.rotation.y=-.35;world.add(kit);
+
+    /* Animated FK logo emblem: the first thing seen, built in 3D */
+    let emblemX=mobile?0:3.35,emblemY=mobile?4.55:2.15,emblemScale=mobile?.52:.74;
+    let emblem=new THREE.Group();emblem.position.set(emblemX,emblemY,.7);world.add(emblem);
+    let plateShape=new THREE.Shape(),pw=1.58,pr=.48;
+    plateShape.moveTo(-pw+pr,-pw);plateShape.lineTo(pw-pr,-pw);plateShape.quadraticCurveTo(pw,-pw,pw,-pw+pr);
+    plateShape.lineTo(pw,pw-pr);plateShape.quadraticCurveTo(pw,pw,pw-pr,pw);
+    plateShape.lineTo(-pw+pr,pw);plateShape.quadraticCurveTo(-pw,pw,-pw,pw-pr);
+    plateShape.lineTo(-pw,-pw+pr);plateShape.quadraticCurveTo(-pw,-pw,-pw+pr,-pw);
+    let plate3d=new THREE.Mesh(new THREE.ExtrudeGeometry(plateShape,{depth:.38,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:3,curveSegments:10}),
+      new THREE.MeshStandardMaterial({color:0xf6f1e7,roughness:.28,metalness:.12,emissive:0x3a2408}));
+    plate3d.position.z=-.22;
+    emblem.add(plate3d);
+    let plateGlow=new THREE.Mesh(new THREE.BoxGeometry(3.34,3.34,.18),
+      new THREE.MeshBasicMaterial({color:0xd9a441,transparent:true,opacity:.34}));
+    plateGlow.position.z=-.18;emblem.add(plateGlow);
+    function bar(w,h,x,y,rot,color,z){
+      let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.34),
+        new THREE.MeshStandardMaterial({color,roughness:.32,metalness:.1}));
+      m.position.set(x,y,z||.42);m.rotation.z=rot||0;emblem.add(m);return m;
+    }
+    /* F */
+    bar(.34,2.25,-.92,0,0,0x0e3a34);bar(1.05,.34,-.58,.96,0,0x0e3a34);bar(.82,.3,-.7,.08,0,0x175e54);
+    /* K */
+    bar(.34,2.25,.42,0,0,0xe4572e);bar(.32,1.28,.82,.52,-.72,0xc2431f);bar(.32,1.42,.86,-.55,.66,0xe4572e);
+    let emblemDot=new THREE.Mesh(new THREE.SphereGeometry(.2,20,20),new THREE.MeshBasicMaterial({color:0xd9a441}));
+    emblemDot.position.set(1.22,-1.08,.55);emblem.add(emblemDot);
+
+    function makeLabel(text,color){
+      let cv=document.createElement('canvas');cv.width=512;cv.height=128;
+      let ctx=cv.getContext('2d');ctx.fillStyle='rgba(6,24,20,.88)';
+      ctx.beginPath();ctx.roundRect(18,18,476,92,46);ctx.fill();
+      ctx.strokeStyle=color;ctx.lineWidth=5;ctx.stroke();
+      ctx.fillStyle='#ffffff';ctx.font='900 48px system-ui,sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,66);
+      let tex=new THREE.CanvasTexture(cv);
+      let sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+      sp.scale.set(1.85,.46,1);return sp;
+    }
+    function toolGroup(label,color){
+      let g=new THREE.Group();let lab=makeLabel(label,color);lab.position.y=-1.02;g.add(lab);world.add(g);return g;
+    }
+    /* Design: palette + colour dots + pen */
+    let designTool=toolGroup('DESIGN','#ff7a4d');
+    let palette=new THREE.Mesh(new THREE.CylinderGeometry(.72,.72,.16,36),
+      new THREE.MeshStandardMaterial({color:0xf6f1e7,roughness:.45}));
+    palette.rotation.x=Math.PI/2.25;designTool.add(palette);
+    [0xe4572e,0xd9a441,0x175e54,0x274156].forEach((c,i)=>{
+      let d=new THREE.Mesh(new THREE.SphereGeometry(.16,16,16),new THREE.MeshBasicMaterial({color:c}));
+      let a=i/4*Math.PI*2;d.position.set(Math.cos(a)*.38,Math.sin(a)*.38,.18);designTool.add(d);
+    });
+    let pen=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.35,12),
+      new THREE.MeshStandardMaterial({color:0xe4572e,roughness:.35}));
+    pen.rotation.z=-.75;pen.position.set(.48,.35,.3);designTool.add(pen);
+    let penTip=new THREE.Mesh(new THREE.ConeGeometry(.13,.34,14),new THREE.MeshBasicMaterial({color:0xd9a441}));
+    penTip.rotation.z=2.35;penTip.position.set(.94,-.12,.3);designTool.add(penTip);
+
+    /* Writing: document + lines + pencil */
+    let writingTool=toolGroup('WRITING','#7fc4b2');
+    let doc=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.38,.1),
+      new THREE.MeshStandardMaterial({color:0xfffdf7,roughness:.5}));
+    writingTool.add(doc);
+    [.42,.12,-.18,-.48].forEach((y,i)=>{
+      let line=new THREE.Mesh(new THREE.BoxGeometry(i===3?.48:.72,.09,.05),
+        new THREE.MeshBasicMaterial({color:i?0x175e54:0xe4572e}));
+      line.position.set(i===3?-.12:0,y,.09);writingTool.add(line);
+    });
+    let pencil=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.25,10),
+      new THREE.MeshStandardMaterial({color:0xd9a441,roughness:.4}));
+    pencil.rotation.z=.72;pencil.position.set(.62,-.1,.28);writingTool.add(pencil);
+
+    /* Accounting: calculator + screen + keys + coin */
+    let accountingTool=toolGroup('ACCOUNTING','#ffd98a');
+    let calc=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.42,.18),
+      new THREE.MeshStandardMaterial({color:0x10231f,roughness:.38,metalness:.15}));
+    accountingTool.add(calc);
+    let screen=new THREE.Mesh(new THREE.BoxGeometry(.78,.34,.05),new THREE.MeshBasicMaterial({color:0x7fc4b2}));
+    screen.position.set(0,.42,.13);accountingTool.add(screen);
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+      let key=new THREE.Mesh(new THREE.BoxGeometry(.18,.16,.05),
+        new THREE.MeshBasicMaterial({color:(r+c)%3?0xf6f1e7:0xe4572e}));
+      key.position.set(-.28+c*.28,.02-r*.27,.13);accountingTool.add(key);
+    }
+    let coin=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.1,28),
+      new THREE.MeshStandardMaterial({color:0xd9a441,roughness:.25,metalness:.55,emissive:0x5c3d08}));
+    coin.rotation.x=Math.PI/2;coin.position.set(.68,.62,.28);accountingTool.add(coin);
+    let specialtyTools=[
+      {g:designTool,a:-2.25,r:4.65,y:2.55,ph:0},
+      {g:writingTool,a:.15,r:4.85,y:2.35,ph:2.1},
+      {g:accountingTool,a:2.55,r:4.65,y:2.65,ph:4.2}
+    ];
+
 
     /* floating template cards */
     let cardCols=[0xf6f1e7,0x175e54,0xd9a441,0xf6f1e7,0xe4572e,0x274156,0xf6f1e7];
     let cards=[];
     for(let i=0;i<7;i++){
       let c=new THREE.Mesh(new THREE.BoxGeometry(1.25,1.65,.07),
-        new THREE.MeshStandardMaterial({color:cardCols[i],roughness:.5}));
+        new THREE.MeshStandardMaterial({color:cardCols[i],roughness:.5,transparent:true,opacity:.38}));
       let a=i/7*Math.PI*2;
-      c.position.set(Math.cos(a)*4.4,Math.sin(i*1.7)*1.7+.5,Math.sin(a)*2.4-1);
+      c.position.set(Math.cos(a)*5.8,Math.sin(i*1.7)*2.1+.4,Math.sin(a)*2.4-2.2);c.scale.setScalar(.78);
       c.rotation.set(.2*Math.sin(i),-a+.6,.12*Math.cos(i));
       c.userData={a,baseY:c.position.y,ph:i*1.3};
       world.add(c);cards.push(c);
@@ -806,7 +956,25 @@ if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: re
       camera.position.x=cx*1.5;camera.position.y=1.6-cy*.9+sp*2.2;
       camera.lookAt(0,.2,0);
       kit.rotation.y=-.35+Math.sin(t*.5)*.16+cx*.3;
-      kit.position.y=.15+Math.sin(t*1.1)*.13;
+      kit.position.y=(mobile?-2.5:-2.0)+Math.sin(t*1.1)*.13;
+
+      let introP=Math.min(1,t/1.35),ease=1-Math.pow(1-introP,3);
+      let pop=ease*(1+Math.sin(Math.min(1,introP)*Math.PI)*.12);
+      emblem.scale.setScalar(Math.max(.001,pop*emblemScale));
+      emblem.position.x=emblemX+cx*.22;
+      emblem.rotation.y=(1-ease)*-2.4+Math.sin(t*.65)*.22+cx*.42+sp*.8;
+      emblem.rotation.x=Math.sin(t*.5)*.1-cy*.18;
+      emblem.position.y=emblemY+Math.sin(t*1.05)*.16-sp*1.15;
+      plateGlow.scale.setScalar(1+Math.sin(t*2.2)*.035);
+      emblemDot.scale.setScalar(1+Math.sin(t*3)*.28);
+      specialtyTools.forEach(o=>{
+        let aa=o.a+t*.24+sp*1.5;
+        let rr=(mobile?1.95:2.45)*(1.45-.45*ease);
+        o.g.position.set(emblemX+Math.cos(aa)*rr,emblemY+Math.sin(aa)*(mobile?1.2:1.9)+Math.sin(t*1.15+o.ph)*.16-sp*1.2,Math.sin(aa)*1.25+.35);
+        o.g.rotation.y=-aa+.45+Math.sin(t*.7+o.ph)*.18;
+        o.g.rotation.z=Math.sin(t*.8+o.ph)*.09;
+        o.g.scale.setScalar((mobile?.46:.6)+.2*ease);
+      });
       ring.rotation.z=t*.12;ring2.rotation.z=-t*.09;
       sunBall.scale.setScalar(1+Math.sin(t*1.4)*.045);
       cards.forEach(c=>{
@@ -828,8 +996,8 @@ if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: re
     let sc=document.createElement('script');sc.src='assets/three.min.js';
     sc.onload=initGL;document.body.appendChild(sc);
   }
-  if('requestIdleCallback' in window)requestIdleCallback(loadThree,{timeout:1600});
-  else setTimeout(loadThree,350);
+  if('requestIdleCallback' in window)requestIdleCallback(loadThree,{timeout:450});
+  else setTimeout(loadThree,60);
 })();
 
 /* scroll progress */
