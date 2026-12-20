@@ -370,19 +370,72 @@ footer{padding:38px 0 34px}
 .support-mail{display:block;text-align:center;padding:11px;background:var(--paper2);color:var(--ink);font-weight:900;text-decoration:none}
 @media(max-width:560px){.support-fab{bottom:16px;inset-inline-end:16px;padding:13px 17px}.support-panel{bottom:78px;inset-inline-end:16px}}
 
-/* world-class polish 2026-12-20: inspired by Linear/Stripe/Godly patterns studied via Craft Anything */
-body{background:radial-gradient(900px 500px at 85% -5%,rgba(228,87,46,.16),transparent 60%),radial-gradient(800px 500px at 0% 10%,rgba(23,94,84,.18),transparent 55%),var(--paper)}
-.wrap{max-width:1240px}
-nav{border-radius:999px;padding:10px 18px;background:rgba(255,253,247,.78);box-shadow:0 20px 50px -20px rgba(16,35,31,.45)}
-h1{font-size:clamp(52px,7.5vw,92px);letter-spacing:-.045em}
-.hero{min-height:min(92dvh,820px);padding-top:72px}
-.btn-p{padding:18px 34px;font-size:17px}
-.tool,.float-card{border-radius:24px}
-.tool:hover{transform:translateY(-8px) scale(1.01)}
-section{padding-top:90px}
-h2{font-size:clamp(36px,5vw,58px)}
-::selection{background:#0e3a34;color:#fff}
-@media(max-width:760px){nav{border-radius:20px}h1{font-size:clamp(42px,13vw,60px)}}
+/* ===== Craft Anything study 2026-12-20: Linear + Stripe + Godly (clean-room captures) =====
+   Linear: near-black base, 15px text, muted grey, hairline borders, pill buttons, 128px section rhythm, 1250px column.
+   Stripe: diagonal gradient ribbon, visible grid column lines, two-tone headings, bordered strip.
+   Godly/Recent: dense 13px grid, pill chips, 8-12px radii. Brand sea/coral/gold kept. */
+:root{--ink:#f7f8f8;--ink2:#c9d4ce;--mut:#8a9a92;--line:rgba(247,248,248,.1);--card:#0d1512}
+body{background:#060b09;color:#f7f8f8;font-size:15.5px}
+.wrap{max-width:1250px;padding:0 24px}
+nav{top:14px;border-radius:999px;padding:9px 10px 9px 18px;background:rgba(8,14,12,.72);border:1px solid rgba(247,248,248,.1);backdrop-filter:blur(16px);box-shadow:0 20px 50px -24px rgba(0,0,0,.8);color:#f7f8f8}
+nav a.nl{color:#aebbb4;font-size:14.5px;padding:8px 13px;border-radius:999px}
+nav a.nl:hover{background:rgba(247,248,248,.08);color:#fff}
+.lang{border:1px solid rgba(247,248,248,.22);color:#f7f8f8;padding:8px 16px;font-size:13.5px}
+.lang:hover{background:#f7f8f8;color:#0a201b}
+.hero{border:1px solid rgba(247,248,248,.09);border-radius:24px;background:linear-gradient(160deg,#0b201b 0%,#070d0b 55%,#050807 100%);box-shadow:none;min-height:min(88dvh,780px)}
+.hero::before{inset:0;background:linear-gradient(115deg,transparent 52%,rgba(217,164,65,.55) 68%,rgba(228,87,46,.75) 80%,rgba(255,122,77,.9) 92%,transparent 108%);filter:blur(38px);opacity:.75;animation:ribbon 11s ease-in-out infinite alternate}
+@keyframes ribbon{to{transform:translateX(-6%) translateY(3%) scale(1.08)}}
+.eyebrow{color:#9fb3a9;letter-spacing:.14em;font-size:12px}
+h1{font-size:clamp(46px,6.2vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1.02;text-shadow:none}
+h1 .hl{color:#ff7a4d}
+.lead{color:#aebbb4;font-size:17.5px;line-height:1.6}
+.btn-p{border-radius:999px;padding:14px 26px;font-size:15.5px;background:#f7f8f8;color:#0a201b;box-shadow:none}
+.btn-p:hover{background:#fff;box-shadow:0 14px 34px -14px rgba(255,255,255,.45)}
+.btn-link{color:#d7e0da;border-bottom:1px solid rgba(247,248,248,.35);font-weight:700}
+.btn-link:hover{color:#ffb59b;border-color:#ff7a4d}
+.hero-facts{border-top:1px solid rgba(247,248,248,.1)}
+.hero-facts div b{font-size:22px;font-weight:800}
+.hero-facts div span{color:#8a9a92;font-size:13px}
+.float-card{background:rgba(13,21,18,.88);border:1px solid rgba(247,248,248,.12);border-radius:14px;color:#f7f8f8;backdrop-filter:blur(14px);box-shadow:0 30px 60px -24px rgba(0,0,0,.85)}
+.float-card .mono{color:#8a9a92}
+.fc-invoice b,.fc-rate b{color:#fff}
+.fc-rate small{color:#8a9a92}
+.fc-invoice .bar{background:rgba(247,248,248,.12)}
+.marquee{background:transparent;border-top:1px solid rgba(247,248,248,.1);border-bottom:1px solid rgba(247,248,248,.1);border-radius:0;transform:none;box-shadow:none;color:#8a9a92;margin:34px 0 0}
+.marquee div{padding:16px 0;font-weight:700;font-size:13px;letter-spacing:.16em}
+section{padding-top:110px}
+section::before{display:none}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;letter-spacing:-.035em;color:#f7f8f8}
+.sub{color:#9fb3a9;font-size:16px}
+.tool,.prod{background:#0b120f;border:1px solid rgba(247,248,248,.09);border-radius:16px;box-shadow:none}
+.tool:hover,.prod:hover{border-color:rgba(247,248,248,.22);box-shadow:0 26px 50px -26px rgba(0,0,0,.9)}
+.tool p,.prod p{color:#9fb3a9;font-size:14.5px}
+.tool .icon{background:rgba(247,248,248,.06);border:1px solid rgba(247,248,248,.08);border-radius:12px}
+label{color:#aebbb4}
+input,textarea,select{background:#080e0c;border:1px solid rgba(247,248,248,.14);border-radius:10px;color:#fff}
+input:focus,textarea:focus,select:focus{border-color:#ff7a4d;box-shadow:0 0 0 3px rgba(228,87,46,.22)}
+.tool-btn{background:#f7f8f8;color:#0a201b;border-radius:999px}
+.tool.big{background:linear-gradient(155deg,#123a32,#0a201b);border-color:rgba(247,248,248,.12)}
+.rows{border-top:1px solid rgba(247,248,248,.16)}
+.row{border-bottom:1px solid rgba(247,248,248,.09)}
+.row:hover{background:rgba(247,248,248,.035)}
+.row p{color:#9fb3a9}
+.row .icon{background:rgba(247,248,248,.05);border-color:rgba(247,248,248,.1);border-radius:12px}
+.row .tag{color:#ffb59b;border-color:rgba(255,122,77,.4);font-size:11.5px}
+.pay-note{background:#0b120f;border:1px solid rgba(247,248,248,.12);color:#aebbb4;border-radius:16px}
+.pay-note b{color:#fff}
+.chip{background:transparent;border:1px solid rgba(247,248,248,.16);color:#aebbb4;font-size:13.5px;padding:7px 15px}
+.chip:hover{border-color:rgba(247,248,248,.4);color:#fff}
+.chip.on{background:#f7f8f8;border-color:#f7f8f8;color:#0a201b}
+.search-box input{background:#080e0c}
+.cover{height:150px;border-radius:12px}
+.order-btn{background:rgba(247,248,248,.07);color:#f7f8f8;border-radius:999px;font-size:14px}
+.order-btn:hover{background:#e4572e;color:#fff}
+.about{border:1px solid rgba(247,248,248,.1);border-radius:24px}
+footer{color:#71837a;border-top:1px solid rgba(247,248,248,.09);margin-top:90px}
+footer .logo{color:#f7f8f8}
+::selection{background:#e4572e;color:#fff}
+@media(max-width:760px){.wrap{padding:0 16px}nav{border-radius:20px}h1{font-size:clamp(40px,12vw,56px)}section{padding-top:72px}.hero{border-radius:20px}}
 </style>
 </head>
 <body>
