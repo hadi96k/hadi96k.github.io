@@ -5061,7 +5061,7 @@ var s=document.createElement('style');s.textContent='.fk-hidden *{animation-play
 </script>
 
 <script>
-(function(){var c=document.getElementById('fields-canvas');if(!c||!window.THREE)return;
+(function initFields(){var c=document.getElementById('fields-canvas');if(!c)return;if(!window.THREE){window.addEventListener('load',initFields,{once:true});return;}
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
 var sc=new THREE.Scene();var cam=new THREE.PerspectiveCamera(42,2,.1,100);cam.position.set(0,2.2,11);
