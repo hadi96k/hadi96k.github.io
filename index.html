@@ -3542,7 +3542,24 @@
         .doc-totals{margin-inline-start:auto;width:260px;font-size:14px;}.doc-total-row{display:flex;justify-content:space-between;padding:4px 0;}
         .doc-total-row.grand{border-top:2px solid #16181d;margin-top:6px;padding-top:8px;font-weight:700;font-size:16px;}
         .doc-section{margin-bottom:16px;font-size:14px;line-height:1.6;}.doc-note{background:#efeadd;padding:12px;border-radius:6px;font-size:12px;color:#4a4e56;margin-top:18px;}
-      </style></head><body><div class="sheet">${node.innerHTML}</div></body></html>`;
+      </style></head><body><div class="sheet">${node.innerHTML}</div>
+<style id="fk-claude-layer">
+section{content-visibility:auto;contain-intrinsic-size:auto 800px}
+#fk-sticky-cta{display:none}
+@media(max-width:760px){#fk-sticky-cta{display:flex;position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:999;gap:10px;padding:10px;border-radius:18px;background:rgba(10,12,16,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(0,0,0,.45)}#fk-sticky-cta a{flex:1;text-align:center;padding:13px 10px;border-radius:12px;font-weight:800;text-decoration:none}#fk-sticky-cta .fk-buy{background:linear-gradient(135deg,#ff6b4a,#d8b26e);color:#111}#fk-sticky-cta .fk-tools{background:rgba(255,255,255,.1);color:#fff}body{padding-bottom:86px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+:focus-visible{outline:3px solid #d8b26e;outline-offset:3px}
+</style>
+<nav id="fk-sticky-cta" aria-label="Quick actions"><a class="fk-buy" href="#catalog" data-fk-en="Browse 65 templates" data-fk-ar="تصفح 65 قالب">Browse 65 templates</a><a class="fk-tools" href="#tools" data-fk-en="Free tools" data-fk-ar="أدوات مجانية">Free tools</a></nav>
+<script id="fk-claude-js">
+(function(){var cta=document.getElementById('fk-sticky-cta');
+function sync(){var ar=document.documentElement.lang&&document.documentElement.lang.indexOf('ar')===0;cta.querySelectorAll('a').forEach(function(a){a.textContent=ar?a.dataset.fkAr:a.dataset.fkEn});}
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});sync();
+document.addEventListener('visibilitychange',function(){document.body.classList.toggle('fk-hidden',document.hidden)});
+var s=document.createElement('style');s.textContent='.fk-hidden *{animation-play-state:paused!important}';document.head.appendChild(s);
+})();
+</script>
+</body></html>`;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
