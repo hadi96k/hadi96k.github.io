@@ -2843,7 +2843,7 @@
 
       <!-- CATALOG OF 65 CANVA TEMPLATES -->
       <!-- ORDER FORM -->
-      <div id="fk-trust-strip" style="max-width:1200px;margin:24px auto;padding:16px 20px;border:1px solid rgba(255,255,255,.14);border-radius:16px;text-align:center">Editable Canva templates · Instant order by email · Pay in USDT/USDC or card link · <span lang="ar" dir="rtl">قوالب كانفا قابلة للتحرير · طلب فوري بالإيميل · دفع USDT/USDC أو رابط بطاقة</span></div><section id="order">
+      <section id="process" style="max-width:1200px;margin:70px auto;padding:0 20px"><span class="section-index">05 — How It Works</span><h2 class="section-title">From brief to launch, in four moves.</h2><div class="fk-process"><div><b data-count="3">0</b><span>Fields: design, writing, accounting</span></div><div><b data-count="65">0</b><span>Editable Canva templates</span></div><div><b data-count="5">0</b><span>Free bonus tools</span></div><div><b data-count="2">0</b><span>Languages, English and Arabic</span></div></div><ol class="fk-steps"><li>Choose a field</li><li>Preview and filter</li><li>Send your brief</li><li>Receive by email</li></ol></section><div id="fk-trust-strip" style="max-width:1200px;margin:24px auto;padding:16px 20px;border:1px solid rgba(255,255,255,.14);border-radius:16px;text-align:center">Editable Canva templates · Instant order by email · Pay in USDT/USDC or card link · <span lang="ar" dir="rtl">قوالب كانفا قابلة للتحرير · طلب فوري بالإيميل · دفع USDT/USDC أو رابط بطاقة</span></div><section id="order">
         <div class="container">
           <div class="section-head reveal">
             <span class="section-index" data-i18n="order.index">05 — Start a Request</span>
@@ -5116,5 +5116,23 @@ g.children.forEach(function(ch,i){ch.position.z+=Math.sin(now/700+i)*.0009});
 stars.rotation.z=now/90000;cam.position.x=mx*.7;cam.lookAt(0,0,0);r.render(sc,cam)}
 requestAnimationFrame(frame);})();
 </script>
-</body>
+<style>
+#fk-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(99,102,241,.28),rgba(34,211,238,.12) 45%,transparent 70%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+.hero-title{background:linear-gradient(100deg,#fff 30%,#a5b4fc,#67e8f9,#fff 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fkKinetic 7s ease-in-out infinite}
+@keyframes fkKinetic{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.service-card,.fields-tab{backdrop-filter:blur(14px) saturate(1.4)}
+.service-card:hover{box-shadow:0 24px 60px rgba(99,102,241,.35),0 0 0 1px rgba(103,232,249,.45)}
+.fk-process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.fk-process div{padding:24px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.05);backdrop-filter:blur(14px)}
+.fk-process b{display:block;font-size:44px;color:#67e8f9}.fk-steps{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0}
+.fk-steps li{padding:12px 18px;border-radius:999px;border:1px solid rgba(103,232,249,.4);background:rgba(99,102,241,.14)}
+@media(max-width:760px){.fk-process{grid-template-columns:1fr 1fr}#fk-glow{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-title{animation:none}#fk-glow{display:none}}
+</style><div id="fk-glow" aria-hidden="true"></div><script>
+(function(){var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;var g=document.getElementById('fk-glow');
+if(g&&!calm)addEventListener('pointermove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
+document.querySelectorAll('.service-card').forEach(function(card){card.addEventListener('pointermove',function(e){if(calm)return;var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)'});card.addEventListener('pointerleave',function(){card.style.transform=''})});
+var counters=document.querySelectorAll('[data-count]');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,end=+el.dataset.count,t0=performance.now();(function tick(now){var p=calm?1:Math.min(1,(now-t0)/1200);el.textContent=Math.round(end*p);if(p<1)requestAnimationFrame(tick)})(t0);io.unobserve(el)})},{threshold:.4});counters.forEach(function(c){io.observe(c)})}else counters.forEach(function(c){c.textContent=c.dataset.count});
+})();
+</script></body>
 </html>
