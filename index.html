@@ -2922,7 +2922,7 @@
                   </div>
                   <div class="field">
                     <label for="ord-contact" data-i18n="order.contact">Email or WhatsApp *</label>
-                    <input type="text" id="ord-contact" name="contact" required placeholder="hello@company.com or +1 555 010 2020" aria-describedby="err-contact" />
+                    <input type="text" id="ord-contact" name="contact" required placeholder="hello at company.com or +1 555 010 2020" aria-describedby="err-contact" />
                     <span class="field-error" id="err-contact" role="alert"></span>
                   </div>
                 </div>
@@ -3642,6 +3642,32 @@
  if(sec&&!document.querySelector('.fk-editorial')){var d=document.createElement('div');d.className='fk-editorial';d.innerHTML='<div><b>65 Canva packs, ready to edit.</b><p>Design, writing and accounting in one studio. Order by email, pay USDT, USDC or card link.</p></div><a href="#order">Start a project</a>';sec.prepend(d)}
 })();
 </script>
+
+<style id="fk-world3d">
+html{scroll-behavior:smooth}
+body{perspective:1400px}
+section{transform-style:preserve-3d}
+.fk-reveal3d{opacity:0;transform:translateY(70px) rotateX(10deg) scale(.97);transition:opacity .9s,transform .9s cubic-bezier(.22,1,.36,1)}
+.fk-reveal3d.fk-in{opacity:1;transform:none}
+.service-card,.product-card,.bento a,.cover{will-change:transform}
+#fk-progress{position:fixed;inset-inline-start:0;top:0;height:4px;width:0;background:linear-gradient(90deg,#2dd4bf,#e8c47c,#f43f5e);z-index:9999;box-shadow:0 0 18px rgba(45,212,191,.8)}
+.fk-orb{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle at 35% 35%,rgba(103,232,249,.35),rgba(232,196,124,.12) 45%,transparent 70%);filter:blur(10px);transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:reduce){.fk-reveal3d{opacity:1;transform:none;transition:none}.fk-orb{display:none}}
+</style>
+<script id="fk-world3d-js">
+(function(){var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var bar=document.createElement('div');bar.id='fk-progress';document.body.appendChild(bar);
+ addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+ if(reduced)return;
+ var orb=document.createElement('div');orb.className='fk-orb';document.body.appendChild(orb);
+ addEventListener('pointermove',function(e){orb.style.left=e.clientX+'px';orb.style.top=e.clientY+'px';
+  document.querySelectorAll('.glasscube').forEach(function(c){c.style.filter='drop-shadow('+(e.clientX/innerWidth*30-15)+'px 24px 34px rgba(45,212,191,.35))'})},{passive:true});
+ var secs=[].slice.call(document.querySelectorAll('main section,section')).slice(0,14);
+ secs.forEach(function(s){s.classList.add('fk-reveal3d')});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('fk-in')})},{threshold:.08});
+ secs.forEach(function(s){io.observe(s)});
+})();
+</script>
 </body></html>`;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -3723,11 +3749,11 @@
       // Translate order placeholders
       if (state.lang === 'ar') {
         $('#ord-name').placeholder = 'مثال: استوديو الشمال';
-        $('#ord-contact').placeholder = 'hello@company.com أو +966 50 000 0000';
+        $('#ord-contact').placeholder = 'hello'+'@'+'company.com أو +966 50 000 0000';
         $('#ord-details').placeholder = 'شارك الأهداف أو اللغات المطلوبة أو المقاسات أو توجه العلامة...';
       } else {
         $('#ord-name').placeholder = 'e.g. Studio North';
-        $('#ord-contact').placeholder = 'hello@company.com or +1 555 010 2020';
+        $('#ord-contact').placeholder = 'hello'+'@'+'company.com or +1 555 010 2020';
         $('#ord-details').placeholder = 'Share goals, languages needed, formats, or brand direction...';
       }
 
@@ -5022,7 +5048,7 @@
         }
 
         const refCode = `FK-2026-${String(Math.floor(1000 + Math.random() * 9000))}`;
-        fetch('https://formsubmit.co/ajax/hadihamed519@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name,contact,item:itemLabel,budget,timeline,details,ref:refCode,_subject:'FreelanceKit order '+refCode})}).catch(()=>{});
+        fetch('https://formsubmit.co/ajax/'+'hadihamed519'+'@'+'gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name,contact,item:itemLabel,budget,timeline,details,ref:refCode,_subject:'FreelanceKit order '+refCode})}).catch(()=>{});
         $('#success-ref').textContent = refCode;
         $('#success-summary').innerHTML = `
           <div><span>${ar ? 'الاسم / العلامة' : 'Name / Brand'}</span><strong>${escapeHtml(name)}</strong></div>
@@ -6031,6 +6057,32 @@ html,body{overflow-x:hidden}
  if(tiles.length&&!reduced)setInterval(function(){tiles.forEach(function(t,j){t.classList.toggle('fk-active',j===i%tiles.length)});i++},2600);
  var sec=document.getElementById('catalog');
  if(sec&&!document.querySelector('.fk-editorial')){var d=document.createElement('div');d.className='fk-editorial';d.innerHTML='<div><b>65 Canva packs, ready to edit.</b><p>Design, writing and accounting in one studio. Order by email, pay USDT, USDC or card link.</p></div><a href="#order">Start a project</a>';sec.prepend(d)}
+})();
+</script>
+
+<style id="fk-world3d">
+html{scroll-behavior:smooth}
+body{perspective:1400px}
+section{transform-style:preserve-3d}
+.fk-reveal3d{opacity:0;transform:translateY(70px) rotateX(10deg) scale(.97);transition:opacity .9s,transform .9s cubic-bezier(.22,1,.36,1)}
+.fk-reveal3d.fk-in{opacity:1;transform:none}
+.service-card,.product-card,.bento a,.cover{will-change:transform}
+#fk-progress{position:fixed;inset-inline-start:0;top:0;height:4px;width:0;background:linear-gradient(90deg,#2dd4bf,#e8c47c,#f43f5e);z-index:9999;box-shadow:0 0 18px rgba(45,212,191,.8)}
+.fk-orb{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle at 35% 35%,rgba(103,232,249,.35),rgba(232,196,124,.12) 45%,transparent 70%);filter:blur(10px);transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:reduce){.fk-reveal3d{opacity:1;transform:none;transition:none}.fk-orb{display:none}}
+</style>
+<script id="fk-world3d-js">
+(function(){var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var bar=document.createElement('div');bar.id='fk-progress';document.body.appendChild(bar);
+ addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+ if(reduced)return;
+ var orb=document.createElement('div');orb.className='fk-orb';document.body.appendChild(orb);
+ addEventListener('pointermove',function(e){orb.style.left=e.clientX+'px';orb.style.top=e.clientY+'px';
+  document.querySelectorAll('.glasscube').forEach(function(c){c.style.filter='drop-shadow('+(e.clientX/innerWidth*30-15)+'px 24px 34px rgba(45,212,191,.35))'})},{passive:true});
+ var secs=[].slice.call(document.querySelectorAll('main section,section')).slice(0,14);
+ secs.forEach(function(s){s.classList.add('fk-reveal3d')});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('fk-in')})},{threshold:.08});
+ secs.forEach(function(s){io.observe(s)});
 })();
 </script>
 </body>
