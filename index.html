@@ -5510,5 +5510,77 @@ if(order&&!document.getElementById('fk-trust')){
 }
 })();
 </script>
+<style id="fk-sound3d">
+#fk-sound{position:fixed;inset-inline-start:14px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:140;display:flex;align-items:center;gap:8px;padding:11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(8,10,14,.82);color:#fff;font-weight:800;cursor:pointer;backdrop-filter:blur(12px)}
+#fk-sound svg{width:18px;height:18px}
+#fk-sound[aria-pressed="true"]{border-color:#67e8f9;box-shadow:0 0 24px rgba(103,232,249,.35)}
+@media(min-width:761px){#fk-sound{bottom:18px}}
+.fk-3d-sec{transform-style:preserve-3d;will-change:transform}
+</style>
+<script id="fk-sound3d-js">
+(function(){
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* All sections 3D scroll-scrubbed: camera-like tilt/depth by viewport progress */
+var secs=[].slice.call(document.querySelectorAll('main section, section#fields, section#services, section#catalog, section#tools, section#order'));
+secs.forEach(function(s){s.classList.add('fk-3d-sec')});
+var ticking=false;
+function scrub(){
+ ticking=false;if(calm)return;
+ secs.forEach(function(s){
+  var r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  var p=(innerHeight-r.top)/(innerHeight+r.height);p=Math.max(0,Math.min(1,p));
+  var tilt=(p-.5)*-5, depth=Math.sin(p*Math.PI)*26, y=(p-.5)*-18;
+  s.style.transform='perspective(1400px) rotateX('+tilt.toFixed(2)+'deg) translate3d(0,'+y.toFixed(1)+'px,'+depth.toFixed(1)+'px)';
+ });
+}
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(scrub)}},{passive:true});
+addEventListener('resize',scrub);scrub();
+/* Tasteful sound: off by default, starts only on toggle (user gesture), mute anytime */
+var btn=document.createElement('button');btn.id='fk-sound';btn.type='button';btn.setAttribute('aria-pressed','false');
+btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="fk-wave" d="M16 9c1.2 1.8 1.2 4.2 0 6M18.5 6.5c2.4 3.4 2.4 7.6 0 11" opacity=".35"/></svg><span>Sound</span>';
+document.body.appendChild(btn);
+var ctx=null,master=null,nodes=[],on=false;
+function tone(freq,gain,type){
+ var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+ o.type=type||'sine';o.frequency.value=freq;f.type='lowpass';f.frequency.value=900;
+ g.gain.value=0;g.gain.linearRampToValueAtTime(gain,ctx.currentTime+2.5);
+ o.connect(f);f.connect(g);g.connect(master);o.start();nodes.push(o,g);
+ var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.07+freq/4000;lg.gain.value=gain*.45;
+ lfo.connect(lg);lg.connect(g.gain);lfo.start();nodes.push(lfo);
+}
+function blip(freq){
+ if(!on||!ctx)return;var o=ctx.createOscillator(),g=ctx.createGain();
+ o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.035,ctx.currentTime);
+ g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.35);
+ o.connect(g);g.connect(master);o.start();o.stop(ctx.currentTime+.4);
+}
+btn.addEventListener('click',function(){
+ if(!ctx){
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  master=ctx.createGain();master.gain.value=.5;master.connect(ctx.destination);
+ }
+ if(!on){
+  ctx.resume();on=true;
+  if(!nodes.length){tone(110,.028);tone(164.8,.02);tone(220,.014,'triangle');tone(329.6,.007)}
+  else master.gain.linearRampToValueAtTime(.5,ctx.currentTime+.6);
+  blip(660);
+ }else{
+  on=false;master.gain.linearRampToValueAtTime(0,ctx.currentTime+.4);
+ }
+ btn.setAttribute('aria-pressed',String(on));
+ btn.querySelector('span').textContent=on?'Mute':'Sound';
+ btn.querySelector('.fk-wave').setAttribute('opacity',on?'1':'.35');
+});
+document.addEventListener('click',function(e){
+ if(e.target.closest('button,a'))blip(e.target.closest('.fields-tab')?520:440);
+},{passive:true});
+var lastChapter='';
+addEventListener('scroll',function(){
+ if(!on)return;var secs2=['top','fields','catalog','order'],best=0;
+ secs2.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.55)best=i});
+ if(secs2[best]!==lastChapter){lastChapter=secs2[best];blip(392+best*65)}
+},{passive:true});
+})();
+</script>
 </body>
 </html>
