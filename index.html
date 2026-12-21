@@ -2400,9 +2400,9 @@
             <canvas id="fields-canvas" aria-label="3D animation of design, writing and accounting"></canvas>
             <div class="fields-caption"><h3 id="fields-title">Design</h3><p id="fields-text">Layers, colour and type assemble into a finished poster.</p></div>
             <div class="fields-tabs" role="tablist">
-              <button class="fields-tab" data-field="0" aria-selected="true"><b>Design</b><span>Posters · Brands · Canva</span></button>
-              <button class="fields-tab" data-field="1" aria-selected="false"><b>Writing &amp; SEO</b><span>Articles · Translation EN/AR</span></button>
-              <button class="fields-tab" data-field="2" aria-selected="false"><b>Accounting</b><span>Ledgers · Invoices · Reports</span></button>
+              <button type="button" class="fields-tab" data-field="0" aria-selected="true"><b>Design</b><span>Posters · Brands · Canva</span></button>
+              <button type="button" class="fields-tab" data-field="1" aria-selected="false"><b>Writing &amp; SEO</b><span>Articles · Translation EN/AR</span></button>
+              <button type="button" class="fields-tab" data-field="2" aria-selected="false"><b>Accounting</b><span>Ledgers · Invoices · Reports</span></button>
             </div>
           </div>
         </div>
@@ -2412,7 +2412,7 @@
       <section id="services">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index" data-i18n="services.index">01 — Studio Services</span>
+            <span class="section-index" data-i18n="services.index">02 — Studio Services</span>
             <h2 class="section-title" data-i18n="services.title">Crafted systems built to win clients.</h2>
             <p class="section-desc" data-i18n="services.desc">Every commission combines typographic discipline, conversion architecture, and clean handoff files ready for immediate deployment.</p>
           </div>
@@ -2846,7 +2846,7 @@
       <div id="fk-trust-strip" style="max-width:1200px;margin:24px auto;padding:16px 20px;border:1px solid rgba(255,255,255,.14);border-radius:16px;text-align:center">Editable Canva templates · Instant order by email · Pay in USDT/USDC or card link · <span lang="ar" dir="rtl">قوالب كانفا قابلة للتحرير · طلب فوري بالإيميل · دفع USDT/USDC أو رابط بطاقة</span></div><section id="order">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index" data-i18n="order.index">04 — Start a Request</span>
+            <span class="section-index" data-i18n="order.index">05 — Start a Request</span>
             <h2 class="section-title" data-i18n="order.title">Commission a service or reserve a template.</h2>
             <p class="section-desc" data-i18n="order.desc">Share your scope, preferred template SKU, or project timeline. Receive a structured response plan with zero obligation.</p>
           </div>
@@ -2937,7 +2937,7 @@
                 </div>
 
                 <div class="form-notice" data-i18n="order.localNotice">
-                  Local interactive mode: submitting validates your request and generates a preview reference ID in-browser. No external server transmission occurs.
+                  Your request is sent securely to our studio inbox. We reply by email or WhatsApp, usually within one business day.
                 </div>
 
                 <button type="submit" class="btn btn-primary magnetic" style="width:100%;">
@@ -2950,7 +2950,7 @@
                 <div class="success-prism" aria-hidden="true">✓</div>
                 <div class="order-ref" id="success-ref">FK-2026-0000</div>
                 <h3 style="font-family:var(--font-display);font-size:1.55rem;" data-i18n="order.successTitle">Request Prepared Successfully</h3>
-                <p style="color:var(--text-secondary);max-width:44ch;" data-i18n="order.successDesc">Your order brief passed validation and is ready locally. Copy the structured summary below or submit another request.</p>
+                <p style="color:var(--text-secondary);max-width:44ch;" data-i18n="order.successDesc">Your request was sent to our studio. Keep your reference code, and we will reply soon.</p>
                 <div class="success-summary" id="success-summary"></div>
                 <div class="tool-actions" style="justify-content:center;">
                   <button type="button" class="btn btn-primary btn-sm" id="success-copy" data-i18n="common.copySummary">Copy Summary</button>
@@ -3213,7 +3213,7 @@
         'stage.title': 'Modular Studio Assembly',
         'stage.hint': 'Move pointer to orbit',
         'stage.switch': 'Cycle Form',
-        'services.index': '01 — Studio Services',
+        'services.index': '02 — Studio Services',
         'services.title': 'Crafted systems built to win clients.',
         'services.desc': 'Every commission combines typographic discipline, conversion architecture, and clean handoff files ready for immediate deployment.',
         'services.from': 'Starting from',
@@ -3307,7 +3307,7 @@
         'catalog.order': 'Order',
         'catalog.empty': 'No templates match your current filter. Try another keyword or reset categories.',
         'catalog.reset': 'Reset Filters',
-        'order.index': '04 — Start a Request',
+        'order.index': '05 — Start a Request',
         'order.title': 'Commission a service or reserve a template.',
         'order.desc': 'Share your scope, preferred template SKU, or project timeline. Receive a structured response plan with zero obligation.',
         'order.step1.title': 'Scope Alignment',
@@ -3327,10 +3327,10 @@
         'order.tl.short': '1–2 Weeks',
         'order.tl.std': '3–4 Weeks',
         'order.details': 'Project Details *',
-        'order.localNotice': 'Local interactive mode: submitting validates your request and generates a preview reference ID in-browser. No external server transmission occurs.',
+        'order.localNotice': 'Your request is sent securely to our studio inbox. We reply by email or WhatsApp, usually within one business day.',
         'order.submit': 'Submit Project Request',
         'order.successTitle': 'Request Prepared Successfully',
-        'order.successDesc': 'Your order brief passed validation and is ready locally. Copy the structured summary below or submit another request.',
+        'order.successDesc': 'Your request was sent to our studio. Keep your reference code, and we will reply soon.',
         'order.another': 'Submit Another Request',
         'modal.hint': 'DRAG OR MOVE TO ROTATE 3D',
         'modal.format': 'Included Format',
@@ -3367,7 +3367,7 @@
         'stage.title': 'التكوين المعماري التفاعلي',
         'stage.hint': 'حرّك المؤشر للتدوير',
         'stage.switch': 'تبديل التكوين',
-        'services.index': '01 — خدمات الاستوديو',
+        'services.index': '02 — خدمات الاستوديو',
         'services.title': 'أنظمة تصميم متقنة تكسب ثقة العملاء.',
         'services.desc': 'كل مشروع يجمع بين الانضباط الطباعي وهيكلة التحويل وملفات التسليم النظيفة الجاهزة للاستخدام الفوري.',
         'services.from': 'يبدأ من',
@@ -3481,7 +3481,7 @@
         'order.tl.short': '1–2 أسبوع',
         'order.tl.std': '3–4 أسابيع',
         'order.details': 'تفاصيل المشروع *',
-        'order.localNotice': 'وضع المعاينة المحلية: يتم التحقق من الطلب وإنشاء رقم مرجعي داخل المتصفح فقط دون إرسال بيانات لأي خادم خارجي.',
+        'order.localNotice': 'طلبك يُرسل بأمان إلى بريد الاستوديو. نرد بالإيميل أو واتساب، عادة خلال يوم عمل.',
         'order.submit': 'إرسال طلب المشروع',
         'order.successTitle': 'تم تجهيز طلبك بنجاح',
         'order.successDesc': 'اجتاز الطلب التحقق بنجاح وهو جاهز محلياً. يمكنك نسخ الملخص المنظم أدناه أو إنشاء طلب جديد.',
@@ -5029,11 +5029,31 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 @media(max-width:760px){#fk-sticky-cta{display:flex;position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:999;gap:10px;padding:10px;border-radius:18px;background:rgba(10,12,16,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(0,0,0,.45)}#fk-sticky-cta a{flex:1;text-align:center;padding:13px 10px;border-radius:12px;font-weight:800;text-decoration:none}#fk-sticky-cta .fk-buy{background:linear-gradient(135deg,#ff6b4a,#d8b26e);color:#111}#fk-sticky-cta .fk-tools{background:rgba(255,255,255,.1);color:#fff}body{padding-bottom:86px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 :focus-visible{outline:3px solid #d8b26e;outline-offset:3px}
+#fields{content-visibility:visible!important;contain:none!important}
+.fields-stage{background:#07090d!important}
+#fields-canvas{position:relative;z-index:1;width:100%!important;height:520px!important;min-height:520px}
+.fields-caption{z-index:4;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.fields-tabs{z-index:5}
+.fields-tab{pointer-events:auto;touch-action:manipulation}
+@media(max-width:760px){
+ #fields-canvas{height:600px!important;min-height:600px}
+ .fields-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;inset-inline:10px;bottom:10px;gap:6px}
+ .fields-tab{min-width:0;padding:10px 8px}.fields-tab span{display:none}.fields-tab b{font-size:14px}
+ #scene-canvas{opacity:.45!important}
+ .hero-copy,.hero-content{position:relative;z-index:2;background:linear-gradient(rgba(5,7,10,.62),rgba(5,7,10,.78));border-radius:24px;padding:22px 18px;backdrop-filter:blur(6px)}
+ .tool-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:8px;max-width:100%}
+ .tool-tab{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+ body{padding-bottom:110px}
+ #fk-sticky-cta{transform:translateY(140%);transition:transform .35s}
+ #fk-sticky-cta.fk-show{transform:none}
+}
+
 </style>
 <nav id="fk-sticky-cta" aria-label="Quick actions"><a class="fk-buy" href="#catalog" data-fk-en="Browse 65 templates" data-fk-ar="تصفح 65 قالب">Browse 65 templates</a><a class="fk-tools" href="#tools" data-fk-en="Free tools" data-fk-ar="أدوات مجانية">Free tools</a></nav>
 <script id="fk-claude-js">
 (function(){var cta=document.getElementById('fk-sticky-cta');
 function sync(){var ar=document.documentElement.lang&&document.documentElement.lang.indexOf('ar')===0;cta.querySelectorAll('a').forEach(function(a){a.textContent=ar?a.dataset.fkAr:a.dataset.fkEn});}
+function onScroll(){cta.classList.toggle('fk-show',scrollY>650)}addEventListener('scroll',onScroll,{passive:true});onScroll();
 new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});sync();
 document.addEventListener('visibilitychange',function(){document.body.classList.toggle('fk-hidden',document.hidden)});
 var s=document.createElement('style');s.textContent='.fk-hidden *{animation-play-state:paused!important}';document.head.appendChild(s);
@@ -5084,8 +5104,8 @@ document.getElementById('fields-title').textContent=titles[i];
 document.getElementById('fields-text').textContent=texts[i];t0=performance.now()}
 document.querySelectorAll('.fields-tab').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.field)})});
 c.addEventListener('pointermove',function(e){var rct=c.getBoundingClientRect();mx=((e.clientX-rct.left)/rct.width-.5)*2;my=((e.clientY-rct.top)/rct.height-.5)*2});
-function resize(){var w=c.clientWidth,h=c.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-addEventListener('resize',resize);resize();show(0);
+function resize(){var w=c.clientWidth||c.parentElement.clientWidth||900,h=c.clientHeight||520;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(c.parentElement);resize();setTimeout(resize,300);setTimeout(resize,1200);show(0);
 var last=0;
 function frame(now){requestAnimationFrame(frame);if(document.hidden)return;
 var t=(now-t0)/1000;if(!reduced&&t>5)show((cur+1)%3);
