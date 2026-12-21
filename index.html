@@ -3609,6 +3609,7 @@
       </style></head><body><div class="sheet">${node.innerHTML}</div>
 
 
+
 </body></html>`;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -5897,6 +5898,75 @@ function store(){
 function all(){fields();services();store()}
 all();[300,900,2000].forEach(function(t){setTimeout(all,t)});
 ['catalog-grid','services-grid'].forEach(function(id){var g=document.getElementById(id);if(g&&'MutationObserver' in window)new MutationObserver(function(){services();store()}).observe(g,{childList:true})});
+})();
+</script>
+
+<style id="fk-notion-improve">
+html,body{overflow-x:hidden}
+.section-desc,.bento span,.cover p{line-height:1.65}
+.section-title{overflow-wrap:break-word;text-wrap:balance}
+.bento a,.cover{overflow-wrap:break-word}
+.covers{scroll-snap-type:x mandatory;cursor:grab;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.covers.dragging{cursor:grabbing;scroll-snap-type:none}
+.cover{scroll-snap-align:start;flex:0 0 auto}
+.fk-drag-hint{font-size:13px;opacity:.85;margin:4px 0 0}
+.fk-process-detail{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.fk-process-detail article{padding:20px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.05);line-height:1.6}
+.fk-process-detail b{display:block;font-size:18px;margin-bottom:8px}
+.fk-process-detail ul{margin:8px 0 0;padding-inline-start:18px}
+@media(max-width:760px){
+ .fk-process-detail{grid-template-columns:1fr}
+ .bento{grid-template-columns:1fr!important}
+ .section-title{font-size:clamp(28px,9vw,40px)!important;line-height:1.15}
+ .section-desc{font-size:16px}
+ body{padding-bottom:76px}
+ .glasscube{width:96px;height:96px}
+}
+@media(prefers-reduced-motion:reduce){
+ .glasscube,.cover,.bento a{animation:none!important;transform:none!important;transition:none!important}
+ .covers{scroll-behavior:auto}
+}
+.fk-static .glasscube{animation:none}
+.fk-static canvas{max-height:320px}
+</style>
+<script id="fk-notion-improve-js">
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var saveData=navigator.connection&&navigator.connection.saveData;
+ if(reduced||saveData)document.documentElement.classList.add('fk-static');
+ function ar(){return document.documentElement.lang==='ar'}
+ function localize(){
+  var h=document.querySelector('#process .section-title');
+  if(h)h.textContent=ar()?'من الطلب للتسليم، بأربع خطوات واضحة.':'From brief to launch, in four moves.';
+  var idx=document.querySelector('#process .section-index');
+  if(idx)idx.textContent=ar()?'05 — كيف منشتغل':'05 — How It Works';
+  var hint=document.querySelector('.fk-drag-hint');
+  if(hint)hint.textContent=ar()?'اسحب لتشوف أغلفة القوالب':'Drag to browse template covers';
+  document.querySelectorAll('.fk-process-detail [data-en]').forEach(function(el){el.textContent=ar()?el.dataset.ar:el.dataset.en});
+ }
+ function process(){
+  var sec=document.getElementById('process');if(!sec||sec.querySelector('.fk-process-detail'))return;
+  var d=document.createElement('div');d.className='fk-process-detail';
+  d.innerHTML=
+  '<article><b data-en="1. Choose" data-ar="1. اختار">1. Choose</b><p data-en="Pick design, writing and SEO, accounting, or a ready Canva pack." data-ar="اختار تصميم أو كتابة وSEO أو محاسبة، أو قالب كانفا جاهز."></p></article>'+
+  '<article><b data-en="2. Preview" data-ar="2. عاين">2. Preview</b><p data-en="Filter the 65 packs, check format and price before ordering." data-ar="فلتر الـ65 قالب وشوف الصيغة والسعر قبل الطلب."></p></article>'+
+  '<article><b data-en="3. Brief and quote" data-ar="3. الطلب والسعر">3. Brief and quote</b><p data-en="Send scope by the order form. Price and timeline are agreed in writing before work starts." data-ar="ابعت النطاق بنموذج الطلب. السعر والمدة بينتفق عليهن كتابة قبل بدء الشغل."></p></article>'+
+  '<article><b data-en="4. Delivery" data-ar="4. التسليم">4. Delivery</b><p data-en="Editable Canva link or files by email. Pay in USDT, USDC, or card link." data-ar="رابط كانفا قابل للتحرير أو ملفات بالإيميل. الدفع USDT أو USDC أو رابط بطاقة."></p></article>';
+  sec.appendChild(d);
+ }
+ function drag(){
+  var c=document.querySelector('.covers');if(!c||c.dataset.drag)return;c.dataset.drag='1';
+  c.setAttribute('tabindex','0');
+  var hint=document.createElement('p');hint.className='fk-drag-hint';c.after(hint);
+  var down=false,startX=0,startL=0;
+  c.addEventListener('pointerdown',function(e){down=true;startX=e.clientX;startL=c.scrollLeft;c.classList.add('dragging');c.setPointerCapture(e.pointerId)});
+  c.addEventListener('pointermove',function(e){if(down)c.scrollLeft=startL-(e.clientX-startX)});
+  ['pointerup','pointercancel'].forEach(function(t){c.addEventListener(t,function(){down=false;c.classList.remove('dragging')})});
+  c.addEventListener('keydown',function(e){if(e.key==='ArrowRight')c.scrollBy({left:220,behavior:reduced?'auto':'smooth'});if(e.key==='ArrowLeft')c.scrollBy({left:-220,behavior:reduced?'auto':'smooth'})});
+ }
+ function all(){process();drag();localize()}
+ all();[400,1200].forEach(function(t){setTimeout(all,t)});
+ new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
