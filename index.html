@@ -5677,5 +5677,30 @@ addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationF
 par();
 })();
 </script>
+<style id="fk-visual-audit">
+.depth-rail{display:none!important}
+.sculpture-stage{width:100%!important;height:150px!important;border-radius:18px;overflow:hidden;position:relative}
+.sculpture{display:none!important}
+.fk-svc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.service-card:hover .fk-svc-img{transform:scale(1.18) rotate(-1deg)}
+.btn-arrow{display:none!important}
+</style>
+<script id="fk-visual-audit-js">
+(function(){
+function decorate(){
+ if(typeof FK_NANO==='undefined')return;
+ document.querySelectorAll('.service-card').forEach(function(card,i){
+  var stage=card.querySelector('.sculpture-stage');if(!stage||stage.dataset.fkImg)return;
+  stage.dataset.fkImg='1';
+  var img=document.createElement('img');img.className='fk-svc-img';img.alt='';img.loading='lazy';
+  img.src=i%2?FK_NANO.d2:FK_NANO.d1;
+  img.style.objectPosition=(58+i*7)+'% '+(38+i*6)+'%';
+  img.style.filter='hue-rotate('+(i*14)+'deg) saturate(1.05)';
+  stage.appendChild(img);
+ });
+}
+decorate();setInterval(decorate,900);
+})();
+</script>
 </body>
 </html>
