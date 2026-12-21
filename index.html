@@ -6228,5 +6228,18 @@ img{border-radius:14px}
 @media(prefers-reduced-motion:reduce){a,button{transition:none}button:active,a:active{transform:none}}
 </style>
 <script id="fk-satr-js">(function(){document.querySelectorAll('h1,h2').forEach(function(h){h.style.textWrap='balance'});})();</script>
+<style id="fk-satr2">
+:root{--fk-ease:cubic-bezier(.23,1,.32,1)}
+*{-webkit-tap-highlight-color:transparent}
+a,button{transition:transform .18s var(--fk-ease),opacity .18s var(--fk-ease),background-color .2s var(--fk-ease),border-color .2s var(--fk-ease)}
+a:active,button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid #d4af37;outline-offset:3px;border-radius:6px}
+::selection{background:#d4af37;color:#111}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.01em}
+p{text-wrap:pretty;line-height:1.65}
+img{max-width:100%;height:auto}
+@media (hover:none){a:hover,button:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </body>
 </html>
