@@ -6262,5 +6262,58 @@ img{max-width:100%;height:auto}
 @media (hover:none){a:hover,button:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+
+<style id="fk-lumora">
+/* GetLayers Lumora free brief, adapted honestly: near-black calm, amber oval halo,
+   bold headline with quiet precision, floating conversion card, ghost word,
+   fluid drift as the page passes. No fake brands, logos or ratings. */
+.hero{position:relative;overflow:hidden;background:radial-gradient(58% 46% at 78% 34%,rgba(245,158,11,.20),transparent 62%),radial-gradient(40% 34% at 12% 8%,rgba(255,255,255,.05),transparent 60%),#070708}
+.hero::before{content:"";position:absolute;inset:auto -12% 6% auto;width:min(62vw,880px);aspect-ratio:1.55;border-radius:50%;background:radial-gradient(closest-side,rgba(249,115,22,.34),rgba(245,158,11,.16) 55%,transparent 72%);filter:blur(6px);pointer-events:none;z-index:0}
+.hero .hero-grid{position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.55rem}
+.hero-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 14px rgba(245,158,11,.9)}
+.hero-title{letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+.hero .btn-primary{background:#0b0b0c;color:#fff;border:1px solid rgba(245,158,11,.55);border-radius:999px}
+.hero .btn-primary .btn-arrow{background:#f59e0b;color:#111;border-radius:50%;width:1.7em;height:1.7em;display:inline-grid;place-items:center}
+.hero .btn-glass{border-radius:999px}
+.fk-lumora-ghost{position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%);z-index:1;font-weight:800;font-size:clamp(64px,13.5vw,210px);letter-spacing:.02em;line-height:1;color:rgba(255,255,255,.055);white-space:nowrap;pointer-events:none;user-select:none}
+.fk-lumora-card{position:absolute;top:96px;inset-inline-end:max(20px,4vw);z-index:3;width:238px;background:rgba(250,250,248,.96);color:#111;border-radius:18px;padding:14px 16px;box-shadow:0 24px 60px -24px rgba(0,0,0,.75);display:flex;gap:12px;align-items:center}
+.fk-lumora-card .fk-lumora-mark{flex:0 0 52px;height:52px;border-radius:12px;background:#0b0b0c;color:#f59e0b;display:grid;place-items:center;font-size:22px}
+.fk-lumora-card small{display:block;letter-spacing:.14em;font-size:9px;color:#666;text-transform:uppercase}
+.fk-lumora-card strong{display:block;font-size:14px;line-height:1.25;margin:2px 0}
+.fk-lumora-card span{font-size:11px;color:#555}
+.fk-lumora-meta{position:absolute;top:96px;inset-inline-start:max(20px,4vw);z-index:3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);color:#eee;border-radius:999px;padding:7px 14px;font-size:11px;letter-spacing:.06em}
+#catalog .product-card{transition:transform .55s cubic-bezier(.23,1,.32,1),opacity .55s cubic-bezier(.23,1,.32,1)}
+#catalog .product-card.fk-lumora-pre{opacity:.0;transform:translateY(26px)}
+#catalog .product-card.fk-lumora-in{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.fk-lumora-card,.fk-lumora-meta{display:none}.fk-lumora-ghost{font-size:19vw}}
+@media(prefers-reduced-motion:reduce){#catalog .product-card{transition:none}#catalog .product-card.fk-lumora-pre{opacity:1;transform:none}}
+</style>
+<script id="fk-lumora-js">(function(){
+var hero=document.querySelector('.hero');if(!hero)return;
+var ar=function(){return document.documentElement.lang==='ar'||document.dir==='rtl'};
+var ghost=document.createElement('div');ghost.className='fk-lumora-ghost';ghost.setAttribute('aria-hidden','true');ghost.textContent='FREELANCEKIT';hero.appendChild(ghost);
+var card=document.createElement('div');card.className='fk-lumora-card';card.setAttribute('aria-hidden','true');
+var meta=document.createElement('div');meta.className='fk-lumora-meta';meta.setAttribute('aria-hidden','true');
+function label(){
+ card.innerHTML='<div class="fk-lumora-mark">&#10022;</div><div><small>'+(ar()?'تصميم يحوّل':'Conversion design')+'</small><strong>'+(ar()?'مصنوع ليبيع بهدوء':'Crafted to convert.')+'</strong><span>85 '+(ar()?'قالباً':'templates')+' · EN/AR</span></div>';
+ var d=new Date();meta.textContent=(ar()?'الوقت المحلي ':'Local time ')+d.toLocaleTimeString(ar()?'ar':'en-GB',{hour:'2-digit',minute:'2-digit'})+' · '+d.toLocaleDateString(ar()?'ar':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+}
+label();hero.appendChild(card);hero.appendChild(meta);
+new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
+setInterval(label,60000);
+var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!reduce&&!document.documentElement.classList.contains('fk-lite')){
+ var target=0,cur=0,raf=0;
+ function tick(){cur+=(target-cur)*.07;ghost.style.transform='translateX(calc(-50% + '+(cur*-.12)+'px))';card.style.transform='translateY('+(cur*.08)+'px)';if(Math.abs(target-cur)>.4&&!document.hidden){raf=requestAnimationFrame(tick)}else{raf=0}}
+ window.addEventListener('scroll',function(){target=Math.min(window.scrollY,900);if(!raf&&!document.hidden)raf=requestAnimationFrame(tick)},{passive:true});
+}
+/* Bold work surfacing quietly: catalog cards drift in once, staggered. */
+if(!reduce&&'IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){e.target.style.transitionDelay=((i%4)*60)+'ms';e.target.classList.add('fk-lumora-in');io.unobserve(e.target)}})},{threshold:.08});
+ var watch=function(){document.querySelectorAll('#catalog .product-card:not(.fk-lumora-in)').forEach(function(c){c.classList.add('fk-lumora-pre');io.observe(c)})};
+ watch();setTimeout(watch,1200);
+}
+})();</script>
 </body>
 </html>
