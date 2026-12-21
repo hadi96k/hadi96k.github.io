@@ -2425,7 +2425,7 @@
           <div class="section-head reveal">
             <span class="section-index" data-i18n="catalog.index">03 — Template Archive</span>
             <h2 class="section-title" data-i18n="catalog.title">65 Canva template suites, engineered for speed.</h2>
-            <p class="section-desc" data-i18n="catalog.desc">Every pack is fully editable in Canva, structured for crisp hierarchy, and organized in a single editable data array for effortless maintenance.</p>
+            <p class="section-desc" data-i18n="catalog.desc">Every pack is fully editable in Canva, structured for crisp hierarchy, and ready to edit and publish in minutes.</p>
           </div>
 
           <div class="catalog-controls reveal">
@@ -3295,7 +3295,7 @@
         'common.copySummary': 'Copy Summary',
         'catalog.index': '03 — Template Archive',
         'catalog.title': '65 Canva template suites, engineered for speed.',
-        'catalog.desc': 'Every pack is fully editable in Canva, structured for crisp hierarchy, and organized in a single editable data array for effortless maintenance.',
+        'catalog.desc': 'Every pack is fully editable in Canva, structured for crisp hierarchy, and ready to edit and publish in minutes.',
         'catalog.searchPlaceholder': 'Search 65 templates by name, SKU, or topic...',
         'catalog.sort.featured': 'Sort: Featured',
         'catalog.sort.priceAsc': 'Price: Low to High',
@@ -5580,6 +5580,51 @@ addEventListener('scroll',function(){
  secs2.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.55)best=i});
  if(secs2[best]!==lastChapter){lastChapter=secs2[best];blip(392+best*65)}
 },{passive:true});
+})();
+</script>
+<style id="fk-qa-fix">
+.container{max-width:min(1440px,94vw)!important}
+main section.fk-3d-sec,section.fk-3d-sec{transform:none!important}
+.filter-pill,.tool-tab,.fields-tab,.catalog-select{color:#fff!important;opacity:1!important}
+.filter-pill[aria-pressed="true"],.tool-tab[aria-selected="true"]{color:#171106!important}
+.fields-tab b{font-size:clamp(12px,3.4vw,20px)!important}
+@media(max-width:760px){
+ .nav-links,.main-nav{display:none!important}
+ #mobile-menu-btn,.mobile-menu-btn{display:inline-flex!important}
+ .hero-content{position:relative;z-index:6}
+ #fk-scrub-word{z-index:2!important;opacity:.45}
+ #fk-scrub-word.fk-word-on{opacity:.45}
+ .services-grid{grid-template-columns:1fr!important}
+ #catalog-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+ #catalog-grid .product-card{flex:0 0 84%;scroll-snap-align:start}
+ .fields-tab{padding:10px 4px!important}
+}
+</style>
+<script id="fk-qa-fix-js">
+(function(){
+var F={
+ en:[['Design','Posters · Brands · Canva','Layers, colour and type assemble into a finished poster.'],
+     ['Writing & SEO','Articles · Translation EN/AR','Words, search and translation that bring readers in.'],
+     ['Accounting','Ledgers · Invoices · Reports','Clean books, invoices and monthly reports.']],
+ ar:[['تصميم','ملصقات · هويات · Canva','طبقات وألوان وخطوط بتتجمع بملصق جاهز.'],
+     ['كتابة وSEO','مقالات · ترجمة عربي/إنجليزي','كلمات وبحث وترجمة بتجيب قرّاء.'],
+     ['محاسبة','دفاتر · فواتير · تقارير','حسابات نظيفة وفواتير وتقارير شهرية.']]};
+function localizeFields(){
+ var ar=document.documentElement.lang&&document.documentElement.lang.indexOf('ar')===0;
+ var lang=ar?'ar':'en',sel=0;
+ document.querySelectorAll('.fields-tab').forEach(function(b,i){
+  if(b.getAttribute('aria-selected')==='true')sel=i;
+  var bb=b.querySelector('b'),sp=b.querySelector('span');
+  if(bb&&bb.textContent!==F[lang][i][0])bb.textContent=F[lang][i][0];
+  if(sp&&sp.textContent!==F[lang][i][1])sp.textContent=F[lang][i][1];
+ });
+ var t=document.getElementById('fields-title'),x=document.getElementById('fields-text');
+ if(t&&t.textContent!==F[lang][sel][0])t.textContent=F[lang][sel][0];
+ if(x&&x.textContent!==F[lang][sel][2])x.textContent=F[lang][sel][2];
+}
+new MutationObserver(localizeFields).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
+document.querySelectorAll('.fields-tab').forEach(function(b){b.addEventListener('click',function(){setTimeout(localizeFields,30)})});
+setInterval(localizeFields,700);localizeFields();
 })();
 </script>
 </body>
