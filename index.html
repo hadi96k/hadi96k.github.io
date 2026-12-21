@@ -6073,5 +6073,36 @@ section{transform-style:preserve-3d}
  (function plx(){cy+=(ty-cy)*0.08;titles.forEach(function(t){var r=t.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)t.style.translate='0 '+((r.top-innerHeight/2)*-0.03)+'px'});requestAnimationFrame(plx)})();
 })();
 </script>
+
+<style id="fk-crowdzone">
+#top{--cz:#8b5cf6;--cz2:#2dd4bf;transition:background 1s}
+#top[data-cz=writing]{--cz:#f59e0b;--cz2:#f43f5e}
+#top[data-cz=accounting]{--cz:#22c55e;--cz2:#e8c47c}
+#fk-cz-arch{position:absolute;inset:8% 6% auto;height:62%;border:2px solid color-mix(in srgb,var(--cz) 65%,transparent);border-bottom:0;border-radius:999px 999px 0 0;box-shadow:0 0 90px color-mix(in srgb,var(--cz) 45%,transparent),inset 0 0 90px color-mix(in srgb,var(--cz) 25%,transparent);pointer-events:none;z-index:1;transition:.8s}
+#fk-cz-ghost{position:absolute;inset:auto 0 4% 0;text-align:center;font-weight:900;font-size:clamp(64px,14vw,210px);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--cz) 55%,transparent);opacity:.5;pointer-events:none;z-index:1;text-transform:uppercase;transition:.8s}
+.fk-cz-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:1;filter:blur(2px);background:radial-gradient(circle at 35% 35%,#fff8,var(--cz) 45%,transparent 72%);animation:fk-cz-float 7s ease-in-out infinite alternate}
+@keyframes fk-cz-float{from{transform:translateY(-16px)}to{transform:translateY(22px)}}
+#fk-cz-picker{position:relative;z-index:6;display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+#fk-cz-picker button{padding:12px 20px;border-radius:999px;border:1px solid #ffffff33;background:#0008;color:#fff;font-weight:800;cursor:pointer;backdrop-filter:blur(10px);transition:.35s}
+#fk-cz-picker button[aria-pressed=true]{background:var(--cz);box-shadow:0 14px 44px color-mix(in srgb,var(--cz) 60%,transparent);transform:translateY(-3px) scale(1.04)}
+#top h1{background:linear-gradient(95deg,#fff,var(--cz),var(--cz2));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(prefers-reduced-motion:reduce){.fk-cz-orb{animation:none}}
+</style>
+<script id="fk-crowdzone-js">
+(function(){
+ var hero=document.getElementById('top');if(!hero)return;hero.style.position='relative';hero.dataset.cz='design';
+ var arch=document.createElement('div');arch.id='fk-cz-arch';hero.prepend(arch);
+ var ghost=document.createElement('div');ghost.id='fk-cz-ghost';ghost.textContent='DESIGN';hero.appendChild(ghost);
+ [[12,18,90],[82,22,130],[70,68,64],[18,72,54]].forEach(function(o,i){var d=document.createElement('div');d.className='fk-cz-orb';d.style.cssText='left:'+o[0]+'%;top:'+o[1]+'%;width:'+o[2]+'px;height:'+o[2]+'px;animation-delay:'+(i*1.3)+'s';hero.appendChild(d)});
+ var modes=[['design','Design'],['writing','Writing'],['accounting','Accounting']];
+ var picker=document.createElement('div');picker.id='fk-cz-picker';picker.setAttribute('aria-label','Hero mode');
+ modes.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m[1];b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.onclick=function(){hero.dataset.cz=m[0];ghost.textContent=m[1].toUpperCase();
+   picker.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+   var tabs=document.querySelectorAll('.fields-tab');if(tabs[i])tabs[i].click();};
+  picker.appendChild(b)});
+ var h1=hero.querySelector('h1');if(h1)h1.after(picker);else hero.appendChild(picker);
+})();
+</script>
 </body>
 </html>
