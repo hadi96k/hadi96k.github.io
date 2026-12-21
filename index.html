@@ -3610,6 +3610,38 @@
 
 
 
+
+<style id="fk-motion-notion-3d">
+.glasscube{perspective:900px}
+.glasscube i{border-radius:18px;box-shadow:inset 0 0 40px rgba(103,232,249,.35),0 24px 60px rgba(0,0,0,.35)}
+.cover{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;transform-style:preserve-3d}
+.cover.fk-center{transform:rotateY(0) translateY(-14px) scale(1.06)!important;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.bento a{position:relative;overflow:hidden;transform-style:preserve-3d}
+.bento a.fk-active{outline:2px solid rgba(232,196,124,.85);transform:translateY(-8px) rotateX(5deg) scale(1.02)}
+.fk-editorial{max-width:1200px;margin:34px auto;padding:28px 22px;border-radius:26px;background:#f4efe4;color:#10201f;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.fk-editorial b{font-size:28px}.fk-editorial a{background:#10201f;color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.cover,.bento a{transition:none}}
+</style>
+<script id="fk-motion-notion-3d-js">
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var cube=document.querySelector('.glasscube');
+ if(cube&&!reduced){var drag=false,x=0,y=0,rx=-18,ry=28;
+  cube.style.animation='none';cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
+  cube.addEventListener('pointerdown',function(e){drag=true;x=e.clientX;y=e.clientY;cube.setPointerCapture(e.pointerId)});
+  cube.addEventListener('pointermove',function(e){if(!drag)return;ry+=(e.clientX-x)*.6;rx-=(e.clientY-y)*.4;x=e.clientX;y=e.clientY;cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'});
+  ['pointerup','pointercancel'].forEach(function(t){cube.addEventListener(t,function(){drag=false})});
+  setInterval(function(){if(!drag){ry+=1.2;cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}},50);
+ }
+ var covers=[].slice.call(document.querySelectorAll('.cover'));
+ function center(){var c=document.querySelector('.covers');if(!c)return;var mid=c.getBoundingClientRect().left+c.clientWidth/2;covers.forEach(function(el){var r=el.getBoundingClientRect();el.classList.toggle('fk-center',Math.abs(r.left+r.width/2-mid)<r.width*.65)})}
+ var row=document.querySelector('.covers');if(row){row.addEventListener('scroll',center,{passive:true});center()}
+ var tiles=[].slice.call(document.querySelectorAll('.bento a'));var i=0;
+ if(tiles.length&&!reduced)setInterval(function(){tiles.forEach(function(t,j){t.classList.toggle('fk-active',j===i%tiles.length)});i++},2600);
+ var sec=document.getElementById('catalog');
+ if(sec&&!document.querySelector('.fk-editorial')){var d=document.createElement('div');d.className='fk-editorial';d.innerHTML='<div><b>65 Canva packs, ready to edit.</b><p>Design, writing and accounting in one studio. Order by email, pay USDT, USDC or card link.</p></div><a href="#order">Start a project</a>';sec.prepend(d)}
+})();
+</script>
 </body></html>`;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -5967,6 +5999,38 @@ html,body{overflow-x:hidden}
  function all(){process();drag();localize()}
  all();[400,1200].forEach(function(t){setTimeout(all,t)});
  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+
+<style id="fk-motion-notion-3d">
+.glasscube{perspective:900px}
+.glasscube i{border-radius:18px;box-shadow:inset 0 0 40px rgba(103,232,249,.35),0 24px 60px rgba(0,0,0,.35)}
+.cover{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;transform-style:preserve-3d}
+.cover.fk-center{transform:rotateY(0) translateY(-14px) scale(1.06)!important;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.bento a{position:relative;overflow:hidden;transform-style:preserve-3d}
+.bento a.fk-active{outline:2px solid rgba(232,196,124,.85);transform:translateY(-8px) rotateX(5deg) scale(1.02)}
+.fk-editorial{max-width:1200px;margin:34px auto;padding:28px 22px;border-radius:26px;background:#f4efe4;color:#10201f;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.fk-editorial b{font-size:28px}.fk-editorial a{background:#10201f;color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.cover,.bento a{transition:none}}
+</style>
+<script id="fk-motion-notion-3d-js">
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var cube=document.querySelector('.glasscube');
+ if(cube&&!reduced){var drag=false,x=0,y=0,rx=-18,ry=28;
+  cube.style.animation='none';cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
+  cube.addEventListener('pointerdown',function(e){drag=true;x=e.clientX;y=e.clientY;cube.setPointerCapture(e.pointerId)});
+  cube.addEventListener('pointermove',function(e){if(!drag)return;ry+=(e.clientX-x)*.6;rx-=(e.clientY-y)*.4;x=e.clientX;y=e.clientY;cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'});
+  ['pointerup','pointercancel'].forEach(function(t){cube.addEventListener(t,function(){drag=false})});
+  setInterval(function(){if(!drag){ry+=1.2;cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}},50);
+ }
+ var covers=[].slice.call(document.querySelectorAll('.cover'));
+ function center(){var c=document.querySelector('.covers');if(!c)return;var mid=c.getBoundingClientRect().left+c.clientWidth/2;covers.forEach(function(el){var r=el.getBoundingClientRect();el.classList.toggle('fk-center',Math.abs(r.left+r.width/2-mid)<r.width*.65)})}
+ var row=document.querySelector('.covers');if(row){row.addEventListener('scroll',center,{passive:true});center()}
+ var tiles=[].slice.call(document.querySelectorAll('.bento a'));var i=0;
+ if(tiles.length&&!reduced)setInterval(function(){tiles.forEach(function(t,j){t.classList.toggle('fk-active',j===i%tiles.length)});i++},2600);
+ var sec=document.getElementById('catalog');
+ if(sec&&!document.querySelector('.fk-editorial')){var d=document.createElement('div');d.className='fk-editorial';d.innerHTML='<div><b>65 Canva packs, ready to edit.</b><p>Design, writing and accounting in one studio. Order by email, pay USDT, USDC or card link.</p></div><a href="#order">Start a project</a>';sec.prepend(d)}
 })();
 </script>
 </body>
