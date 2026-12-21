@@ -6214,5 +6214,19 @@ new MutationObserver(label).observe(document.documentElement,{attributes:true,at
 label();document.body.appendChild(btn);
 })();
 </script>
+<style id="fk-satr">
+:root{--fk-ease:cubic-bezier(.23,1,.32,1);--fk-ease-io:cubic-bezier(.77,0,.175,1);--fk-r:18px;--fk-space:clamp(72px,10vw,128px)}
+section{padding-top:var(--fk-space);padding-bottom:var(--fk-space)}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.02em}
+p,li{text-wrap:pretty;line-height:1.65}
+a,button{transition:transform .18s var(--fk-ease),opacity .18s var(--fk-ease),background-color .22s var(--fk-ease),border-color .22s var(--fk-ease)}
+button:active,a:active{transform:scale(.97)}
+:focus-visible{outline:2px solid #d8b36a;outline-offset:3px;border-radius:6px}
+[class*=card],[class*=Card]{border-radius:var(--fk-r)}
+img{border-radius:14px}
+@media(hover:hover) and (pointer:fine){a:hover,button:hover{opacity:.92}}
+@media(prefers-reduced-motion:reduce){a,button{transition:none}button:active,a:active{transform:none}}
+</style>
+<script id="fk-satr-js">(function(){document.querySelectorAll('h1,h2').forEach(function(h){h.style.textWrap='balance'});})();</script>
 </body>
 </html>
