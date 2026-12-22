@@ -1765,6 +1765,12 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
+
+    .mini-title{position:relative;z-index:1;font-family:var(--font-display);font-weight:700;font-size:.72rem;line-height:1.25;color:var(--p-ink,#fff);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .mini-sub{position:relative;z-index:1;font-size:.55rem;line-height:1.35;color:var(--p-ink,#fff);opacity:.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .mini-foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:6px;font-family:var(--font-mono);font-size:.52rem;color:var(--p-accent,#EAD09B)}
+    .product-card{content-visibility:auto;contain-intrinsic-size:auto 420px}
+    @media(max-width:760px){.product-card{backdrop-filter:none;-webkit-backdrop-filter:none}.artboard-stage{height:210px}}
     .mini-art-blocks i.accent {
       background: var(--p-accent, #D8B26E);
       opacity: 0.82;
@@ -2973,6 +2979,8 @@
 
                 <div class="field-error" id="err-submit" role="alert"></div>
 
+                <div class="form-notice" style="text-align:center"><span data-en="Editable Canva templates · Instant order by email · Pay in USDT/USDC or card link" data-ar="قوالب كانفا قابلة للتحرير · طلب فوري بالإيميل · دفع USDT/USDC أو رابط بطاقة">Editable Canva templates · Instant order by email · Pay in USDT/USDC or card link</span></div>
+
                 <button type="submit" class="btn btn-primary magnetic" style="width:100%;">
                   <span data-i18n="order.submit">Submit Project Request</span>
                   <span class="btn-arrow flip" aria-hidden="true">→</span>
@@ -3792,6 +3800,7 @@
 
     function buildArtboardMarkup(p) {
       const [a, b, acc, ink] = p.palette;
+      const l = state.lang;
       return `
         <div class="artboard-stack" style="--p-a:${a};--p-b:${b};--p-accent:${acc};--p-ink:${ink};">
           <div class="sheet sheet-back-2"></div>
@@ -3801,13 +3810,14 @@
               <span class="mini-sku">${p.sku}</span>
               <span class="mini-dot-bar"><span></span><span></span></span>
             </div>
+            <div class="mini-title">${escapeHtml(p.name[l])}</div>
+            <div class="mini-sub">${escapeHtml(p.desc[l])}</div>
             <div class="mini-art">
-              <div class="mini-art-line"></div>
-              <div class="mini-art-line short"></div>
               <div class="mini-art-blocks">
                 <i class="accent"></i><i></i>${p.category === 'branding' ? '<i></i>' : ''}
               </div>
             </div>
+            <div class="mini-foot"><span>${escapeHtml(translateFormat(p.format))}</span><span>Canva</span></div>
           </div>
         </div>
       `;
@@ -3866,7 +3876,6 @@
         <article class="product-card tilt-card art-${p.category}">
           <div class="tilt-glare"></div>
           <div class="artboard-stage" data-inspect="${p.id}" role="button" tabindex="0" aria-label="${escapeHtml(p.name[l])}">
-            ${p.badge ? `<span class="prod-badge">${escapeHtml(translateBadge(p.badge))}</span>` : ''}
             ${buildArtboardMarkup(p)}
             <span class="prod-format-tag">${escapeHtml(translateFormat(p.format))}</span>
           </div>
@@ -3958,11 +3967,22 @@
       populateOrderSelect();
       const sel = $('#ord-item');
       sel.value = val;
+      if (val.startsWith('template:')) {
+        const sku = val.slice(9);
+        const prod = CATALOG_PRODUCTS.find(x => x.sku === sku);
+        const budget = $('#ord-budget');
+        if (budget && Array.from(budget.options).some(o => o.value === 'Under $100')) budget.value = 'Under $100';
+        const details = $('#ord-details');
+        if (details && prod && !details.value.trim()) {
+          details.value = prod.sku + ' — ' + prod.name[state.lang] + ' ($' + prod.price + ')';
+          const cc = $('#ord-char-count'); if (cc) cc.textContent = details.value.length + ' / 1500';
+        }
+      }
       $('#order-form').style.display = 'grid';
       $('#order-success').classList.remove('active');
       $('#order').scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth' });
       showToast(I18N[state.lang]['toast.selected']);
-      setTimeout(() => sel.focus({ preventScroll: true }), 550);
+      setTimeout(() => { const n = $('#ord-name'); if (n && !n.value.trim()) n.focus({ preventScroll: true }); else sel.focus({ preventScroll: true }); }, 550);
     }
 
     /* =====================================================================
