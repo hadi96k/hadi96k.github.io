@@ -5708,7 +5708,7 @@ drawer.innerHTML='<div class="fk-cart-head"><b id="fk-cart-title"></b><button ty
 document.body.appendChild(drawer);
 
 function paintDrawer(){
-  document.getElementById('fk-cart-title').textContent=label('nav.catalog','85');
+  document.getElementById('fk-cart-title').textContent=label('nav.order','Order');
   document.getElementById('fk-cart-go').textContent=label('nav.order','Order');
   btn.setAttribute('aria-label',label('nav.order','Order'));
   var wrap=document.getElementById('fk-cart-items');wrap.innerHTML='';
@@ -6069,6 +6069,11 @@ section[id],footer[id]{scroll-margin-top:112px}
   .doc-table th,.doc-table td{padding:7px 3px!important;word-break:break-word}
   .covers .cover{flex-basis:132px!important;width:132px}
 }
+
+/* daily-improve 2026-12-22b: toolbar grid fits all 5 controls; hide duplicate drawer select */
+@media (min-width:861px){.catalog-top-row{grid-template-columns:minmax(0,1fr) 200px auto auto auto!important}}
+#fk-fav-toggle{justify-self:start}
+.fk-aw-drawer-extra{display:none!important}
 </style>
 <script id="fk-depth3d-js">
 (function(){
