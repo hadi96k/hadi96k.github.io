@@ -6505,5 +6505,38 @@ Promise.resolve()
 }).catch(function(){vanilla()});
 })();
 </script>
+<style id="fk-bolt-hero-css">
+.fk-bolt{position:relative;width:min(520px,100%);height:430px;margin:0 0 18px;perspective:1100px;pointer-events:auto;--fk-a:#ff4d8d;--fk-b:#ff8a5c}
+.fk-bolt:before{content:"";position:absolute;inset:12% 8%;border-radius:50%;background:radial-gradient(circle,var(--fk-a)55,transparent 68%);filter:blur(38px);transition:background .6s}
+.fk-bolt-scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .35s ease-out;animation:fkBoltFloat 7s ease-in-out infinite}
+.fk-bolt-card{position:absolute;border:1px solid #ffffff24;border-radius:20px;background:linear-gradient(155deg,#ffffff1c,#ffffff08);box-shadow:0 28px 60px #0009,inset 0 1px #ffffff2e;backdrop-filter:blur(16px);padding:16px;color:#fff;overflow:hidden}
+.fk-bolt-card b{font-size:.82rem;letter-spacing:.02em}
+.fk-bolt-main{left:50%;top:50%;width:min(360px,78%);height:230px;transform:translate3d(-50%,-50%,40px)}
+.fk-bolt-design{left:0;top:8%;width:150px;height:140px;transform:translateZ(150px) rotate(-5deg)}
+.fk-bolt-writing{right:0;top:4%;width:145px;height:155px;transform:translateZ(95px) rotate(5deg)}
+.fk-bolt-account{left:50%;bottom:0;width:190px;height:145px;transform:translate3d(-50%,0,115px)}
+.fk-bolt-bars{display:flex;align-items:end;gap:6px;height:92px;margin-top:18px}.fk-bolt-bars i{flex:1;border-radius:6px 6px 2px 2px;background:#ffffff26}.fk-bolt-bars i:nth-child(5){background:linear-gradient(var(--fk-a),var(--fk-b))}
+.fk-bolt-swatches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.fk-bolt-swatches i{height:34px;border-radius:9px}
+.fk-bolt-lines{margin-top:16px;display:grid;gap:10px}.fk-bolt-lines i{height:8px;border-radius:99px;background:#ffffff38}.fk-bolt-lines i:nth-child(2){width:82%}.fk-bolt-lines i:nth-child(4){width:64%;background:linear-gradient(90deg,var(--fk-a),var(--fk-b))}
+.fk-bolt-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--fk-a);opacity:.75;animation:fkBoltRise 11s linear infinite}
+@keyframes fkBoltFloat{50%{margin-top:-12px}}@keyframes fkBoltRise{from{transform:translateY(50px);opacity:0}25%{opacity:.8}to{transform:translateY(-130px);opacity:0}}
+@media(max-width:760px){.fk-bolt{height:360px}.fk-bolt-design{width:122px}.fk-bolt-writing{width:118px}.fk-bolt-main{height:205px}}
+@media(prefers-reduced-motion:reduce){.fk-bolt-scene,.fk-bolt-dot{animation:none}}
+</style>
+<script id="fk-bolt-hero-js">
+(function(){var host=document.querySelector('.hero-stage-spacer');if(!host||document.querySelector('.fk-bolt'))return;
+var ar=function(){return document.documentElement.lang==='ar'||document.documentElement.dir==='rtl'};
+var names=function(){return ar()?['تصميم','كتابة','محاسبة']:['Design','Writing','Accounting']};
+var accents=[['#ff4d8d','#ff8a5c'],['#ffb224','#ff6a3d'],['#2ee6a8','#38bdf8']],idx=0;
+var d=document.createElement('div');d.className='fk-bolt';d.setAttribute('aria-hidden','true');
+d.innerHTML='<div class="fk-bolt-scene"><div class="fk-bolt-card fk-bolt-main"><b>FreelanceKit · 85</b><div class="fk-bolt-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:96%"></i><i style="height:68%"></i></div></div><div class="fk-bolt-card fk-bolt-design"><b data-fk-n="0"></b><div class="fk-bolt-swatches"><i style="background:#ff4d8d"></i><i style="background:#ffb224"></i><i style="background:#2ee6a8"></i><i style="background:#38bdf8"></i></div></div><div class="fk-bolt-card fk-bolt-writing"><b data-fk-n="1"></b><div class="fk-bolt-lines"><i></i><i></i><i></i><i></i></div></div><div class="fk-bolt-card fk-bolt-account"><b data-fk-n="2"></b><div class="fk-bolt-bars" style="height:72px"><i style="height:35%"></i><i style="height:58%"></i><i style="height:76%"></i><i style="height:100%"></i></div></div></div>';
+for(var i=0;i<14;i++){var p=document.createElement('i');p.className='fk-bolt-dot';p.style.left=((i*53)%96)+'%';p.style.top=(18+(i*37)%76)+'%';p.style.animationDelay=(-i*0.8)+'s';d.appendChild(p)}
+host.prepend(d);host.style.flexDirection='column';host.style.alignItems='flex-end';
+function paint(){var n=names();d.querySelectorAll('[data-fk-n]').forEach(function(e){e.textContent=n[+e.dataset.fkN]});d.style.setProperty('--fk-a',accents[idx][0]);d.style.setProperty('--fk-b',accents[idx][1])}
+paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
+d.addEventListener('click',function(){idx=(idx+1)%3;paint()});
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var s=d.querySelector('.fk-bolt-scene');d.addEventListener('pointermove',function(e){var r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*11)+'deg)'});d.addEventListener('pointerleave',function(){s.style.transform=''})}
+})();
+</script>
 </body>
 </html>
