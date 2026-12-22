@@ -5022,7 +5022,7 @@
           if (!res.ok || !data || !(data.success === true || data.success === 'true')) throw new Error('send failed');
         } catch (err) {
           submitBtn.disabled = false;
-          submitErr.textContent = ar ? 'تعذّر إرسال الطلب. حاول مرة أخرى.' : 'Sending failed. Please try again.';
+          submitErr.textContent = ar ? 'تعذّر إرسال الطلب. حاول مرة أخرى.' : 'Delivery failed. Try again please.';
           submitErr.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' });
           return;
         }
