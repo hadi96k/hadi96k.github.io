@@ -6583,5 +6583,31 @@ setTimeout(revealAll,3500);
 addEventListener('load',function(){setTimeout(revealAll,3500)});
 })();
 </script>
+<style id="fk-black-fix-2">
+/* Final override: cinematic layers never hide content, esp. mobile/iOS */
+.hero{min-height:auto!important}
+.hero-grid{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;align-content:start!important}
+.hero-content,.hero-copy,.hero-title,.hero-subtitle,.hero-cta-row,.hero-stage-card{opacity:1!important;transform:none!important;visibility:visible!important;position:relative;z-index:6}
+#scene-canvas{opacity:.55!important;transform:none!important;z-index:0!important;pointer-events:none!important}
+.fields-stage{opacity:1!important;transform:none!important;clip-path:none!important}
+#fk-ridge{display:none!important}
+@media(max-width:860px){
+ .hero{min-height:auto!important;padding-top:92px!important}
+ #fk-scrub-word,#fk-chips,#fk-scroll-cue,#fk-film-grain,#fk-plane-bg,#fk-plane-mid,#fk-plane-ring2,#fk-plane-fg,#fk-contact-shadow,#fk-glow{display:none!important}
+ #scene-canvas{display:none!important}
+ .hero-grid{display:block!important}
+ .hero-content{margin-bottom:18px}
+ .fields-stage{min-height:0!important}
+ #fields-canvas{height:420px!important;min-height:420px!important}
+}
+</style>
+<script id="fk-black-fix-2-js">
+(function(){'use strict';
+function show(){document.querySelectorAll('.hero-content,.hero-title,.hero-subtitle,.hero-cta-row,.hero-stage-card,.fields-stage,section,.service-card,.product-card').forEach(function(el){el.classList.add('fk-in');el.classList.remove('fk-pre');if(el.style&&(el.style.opacity==='0'||parseFloat(el.style.opacity)<0.05)){el.style.opacity='';el.style.transform='';el.style.visibility=''}});
+ if(innerWidth<=860){['fk-scrub-word','fk-chips','fk-plane-fg','fk-ridge'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none'})}}
+show();addEventListener('load',show);setTimeout(show,800);setTimeout(show,2500);setTimeout(show,5000);
+})();
+</script>
 </body>
+
 </html>
