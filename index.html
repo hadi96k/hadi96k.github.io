@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@300..700&display=swap" onload="this.onload=null;this.rel=\'stylesheet\'" /><noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Three.js r160 UMD build (works on both HTTP and local file:// without CORS module errors) -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
@@ -2323,6 +2323,22 @@ html[dir=rtl] .fk-fan-card:nth-child(3){transform:rotate(-8deg) translateY(14px)
 }
 @media(max-width:760px){.fk-fan-card:nth-child(1),.fk-fan-card:nth-child(3){display:none}.fk-fan-card{width:min(72vw,300px)}.hero-title{font-size:clamp(2.9rem,14vw,4.6rem)!important}}
 @media(prefers-reduced-motion:reduce){.fk-fan-card{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+</style>
+
+<style id="fk-black-fix">
+/* BLACK/EMPTY-SCREEN FIX (live candidate): visible by default.
+   JS alone may add .fk-pre below the fold; timed failsafe reveals all. */
+html,body{background:#0B0B0D;color:#F5F5F7}
+.reveal,.fk-reveal,.fk-reveal-alt,.fk-reveal3d,.fk-word,.fields-stage,.section-head,.product-card{
+  opacity:1!important;transform:none!important;clip-path:none!important;visibility:visible!important;animation:none!important}
+.fk-pre{opacity:0!important;transform:translateY(30px)!important;clip-path:inset(0 0 10% 0)!important;
+  transition:opacity .8s ease,transform .9s cubic-bezier(.22,1,.36,1),clip-path .9s cubic-bezier(.22,1,.36,1)!important}
+.fk-pre.fk-in{opacity:1!important;transform:none!important;clip-path:inset(0 0 -4% 0)!important}
+.hero{min-height:auto!important}
+.hero-grid{position:relative!important;top:auto!important;height:auto!important;min-height:0!important}
+.hero-content,.hero-title,.hero-subtitle,.hero-cta-row{opacity:1!important;transform:none!important}
+@media(max-width:760px){.hero{padding-top:96px!important}}
+@media(prefers-reduced-motion:reduce){.fk-pre{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -6536,6 +6552,35 @@ function paint(){var n=names();d.querySelectorAll('[data-fk-n]').forEach(functio
 paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
 d.addEventListener('click',function(){idx=(idx+1)%3;paint()});
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var s=d.querySelector('.fk-bolt-scene');d.addEventListener('pointermove',function(e){var r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*11)+'deg)'});d.addEventListener('pointerleave',function(){s.style.transform=''})}
+})();
+</script>
+
+<script id="fk-black-fix-js">
+(function(){
+'use strict';
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=[].slice.call(document.querySelectorAll('.reveal,.fk-reveal,.fk-reveal3d'));
+function revealAll(){
+  els.forEach(function(el){el.classList.add('fk-in');el.classList.remove('fk-pre')});
+  /* clear any stuck GSAP from-state inline styles */
+  document.querySelectorAll('section,.hero-title,.fk-ai-word,.service-card,.spec-plate,.product-card').forEach(function(el){
+    if(el.style&&(el.style.opacity==='0'||parseFloat(el.style.opacity)<0.05)){el.style.opacity='';el.style.transform='';el.style.visibility=''}
+  });
+}
+if(reduced||!('IntersectionObserver' in window)){revealAll()}
+else{
+  var below=els.filter(function(el){return el.getBoundingClientRect().top>innerHeight*0.92});
+  below.forEach(function(el){el.classList.add('fk-pre')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('fk-in');io.unobserve(e.target);
+      setTimeout(function(){e.target.classList.remove('fk-pre')},1000)}
+  })},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+  below.forEach(function(el){io.observe(el)});
+  setTimeout(function(){below.forEach(function(el){
+    if(el.getBoundingClientRect().top<innerHeight)el.classList.add('fk-in')})},2500);
+}
+setTimeout(revealAll,3500);
+addEventListener('load',function(){setTimeout(revealAll,3500)});
 })();
 </script>
 </body>
