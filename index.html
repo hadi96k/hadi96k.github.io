@@ -2877,7 +2877,7 @@
       <section id="process" style="max-width:1200px;margin:70px auto;padding:0 20px"><span class="section-index">05 — How It Works</span><h2 class="section-title">From brief to launch, in four moves.</h2><div class="fk-process"><div><b data-count="3">3</b><span>Fields: design, writing, accounting</span></div><div><b data-count="85">85</b><span>Editable Canva templates</span></div><div><b data-count="5">5</b><span>Free bonus tools</span></div><div><b data-count="2">2</b><span>Languages, English and Arabic</span></div></div><ol class="fk-steps"><li>Choose a field</li><li>Preview and filter</li><li>Send your brief</li><li>Receive by email</li></ol></section><div id="fk-trust-strip" style="max-width:1200px;margin:24px auto;padding:16px 20px;border:1px solid rgba(255,255,255,.14);border-radius:16px;text-align:center"><span data-en="Editable Canva templates · Instant order by email · Pay in USDT/USDC or card link" data-ar="قوالب كانفا قابلة للتحرير · طلب فوري بالإيميل · دفع USDT/USDC أو رابط بطاقة">Editable Canva templates · Instant order by email · Pay in USDT/USDC or card link</span></div><section id="order">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index" data-i18n="order.index">05 — Start a Request</span>
+            <span class="section-index" data-i18n="order.index">06 — Start a Request</span>
             <h2 class="section-title" data-i18n="order.title">Commission a service or reserve a template.</h2>
             <p class="section-desc" data-i18n="order.desc">Share your scope, preferred template SKU, or project timeline. Receive a structured response plan with zero obligation.</p>
           </div>
@@ -2970,6 +2970,8 @@
                 <div class="form-notice" data-i18n="order.localNotice">
                   Your request is sent securely to our studio inbox. We reply by email or WhatsApp, usually within one business day.
                 </div>
+
+                <div class="field-error" id="err-submit" role="alert"></div>
 
                 <button type="submit" class="btn btn-primary magnetic" style="width:100%;">
                   <span data-i18n="order.submit">Submit Project Request</span>
@@ -3358,7 +3360,7 @@
         'catalog.order': 'Order',
         'catalog.empty': 'No templates match your current filter. Try another keyword or reset categories.',
         'catalog.reset': 'Reset Filters',
-        'order.index': '05 — Start a Request',
+        'order.index': '06 — Start a Request',
         'order.title': 'Commission a service or reserve a template.',
         'order.desc': 'Share your scope, preferred template SKU, or project timeline. Receive a structured response plan with zero obligation.',
         'order.step1.title': 'Scope Alignment',
@@ -3423,7 +3425,7 @@
         'services.desc': 'كل مشروع يجمع بين الانضباط الطباعي وهيكلة التحويل وملفات التسليم النظيفة الجاهزة للاستخدام الفوري.',
         'services.from': 'يبدأ من',
         'services.request': 'اطلب الخدمة',
-        'tools.index': '02 — الأدوات المجانية',
+        'tools.index': '04 — الأدوات المجانية',
         'tools.title': 'أدِر عملك الحر مباشرة داخل المتصفح.',
         'tools.desc': 'بدون تسجيل حساب وبدون رفع ملفات. أنشئ الفواتير والمقترحات وحساب الأسعار والعقود وموجز المشاريع بالعربية أو الإنجليزية فوراً.',
         'tools.tab.invoice': 'منشئ الفواتير',
@@ -3512,7 +3514,7 @@
         'catalog.order': 'اطلب',
         'catalog.empty': 'لا توجد قوالب مطابقة للبحث الحالي. جرّب كلمة أخرى أو أعد ضبط الفلاتر.',
         'catalog.reset': 'إعادة ضبط الفلاتر',
-        'order.index': '04 — ابدأ طلبك',
+        'order.index': '06 — ابدأ طلبك',
         'order.title': 'اطلب خدمة مخصصة أو احجز قالباً.',
         'order.desc': 'شارك تفاصيل مشروعك أو رمز القالب المطلوب والمدة المناسبة. ستحصل على خطة واضحة وبدون أي التزام مسبق.',
         'order.step1.title': 'توافق النطاق',
@@ -3534,8 +3536,8 @@
         'order.details': 'تفاصيل المشروع *',
         'order.localNotice': 'طلبك يُرسل بأمان إلى بريد الاستوديو. نرد بالإيميل أو واتساب، عادة خلال يوم عمل.',
         'order.submit': 'إرسال طلب المشروع',
-        'order.successTitle': 'تم تجهيز طلبك بنجاح',
-        'order.successDesc': 'اجتاز الطلب التحقق بنجاح وهو جاهز محلياً. يمكنك نسخ الملخص المنظم أدناه أو إنشاء طلب جديد.',
+        'order.successTitle': 'تم إرسال طلبك بنجاح',
+        'order.successDesc': 'تم إرسال طلبك إلى الاستوديو. احتفظ برمز المرجع، وسنرد قريباً.',
         'order.another': 'تقديم طلب آخر',
         'modal.hint': 'اسحب أو حرّك المؤشر للتدوير ثلاثي الأبعاد',
         'modal.format': 'الصيغة المتضمنة',
@@ -4979,7 +4981,7 @@
         return !msg;
       };
 
-      $('#order-form').addEventListener('submit', e => {
+      $('#order-form').addEventListener('submit', async e => {
         e.preventDefault();
         const ar = state.lang === 'ar';
         const name = $('#ord-name').value.trim();
@@ -5010,7 +5012,21 @@
         }
 
         const refCode = `FK-2026-${String(Math.floor(1000 + Math.random() * 9000))}`;
-        fetch('https://formsubmit.co/ajax/'+'hadihamed519'+'@'+'gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name,contact,item:itemLabel,budget,timeline,details,ref:refCode,_subject:'FreelanceKit order '+refCode})}).catch(()=>{});
+        const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+        const submitErr = document.getElementById('err-submit');
+        submitErr.textContent = '';
+        submitBtn.disabled = true;
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/'+'hadihamed519'+'@'+'gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name,contact,item:itemLabel,budget,timeline,details,ref:refCode,_subject:'FreelanceKit order '+refCode})});
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data || !(data.success === true || data.success === 'true')) throw new Error('send failed');
+        } catch (err) {
+          submitBtn.disabled = false;
+          submitErr.textContent = ar ? 'تعذّر إرسال الطلب. حاول مرة أخرى.' : 'Sending failed. Please try again.';
+          submitErr.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' });
+          return;
+        }
+        submitBtn.disabled = false;
         $('#success-ref').textContent = refCode;
         $('#success-summary').innerHTML = `
           <div><span>${ar ? 'الاسم / العلامة' : 'Name / Brand'}</span><strong>${escapeHtml(name)}</strong></div>
@@ -6149,7 +6165,7 @@ section{transform-style:preserve-3d}
   'This is our real work, animated: a poster builds itself, an article climbs search and flips language, and a ledger balances into a report. Tap a field, move your pointer, scroll.':'هاد شغلنا الحقيقي متحرك: ملصق بيتركّب، ومقال بيطلع بالبحث وبيبدّل لغتو، ودفتر بيتوازن وبيصير تقرير. اكبس مجال وحرّك ومرّر.',
   '04 — Free Bonus Tools':'04 — أدوات مجانية إضافية','Free bonus tools, on us.':'أدوات مجانية إضافية، علينا.',
   'These calculators and generators are a free extra for visitors, not our main work. Our work is design, writing and accounting above. Use them free, no sign-up.':'هالحاسبات والمولدات إضافة مجانية للزوار، مو شغلنا الأساسي. شغلنا التصميم والكتابة والمحاسبة فوق. استعملها مجاناً بلا تسجيل.',
-  '05 — Start a Request':'05 — ابدأ طلب','Commission a service or reserve a template.':'اطلب خدمة أو احجز قالب.',
+  '06 — Start a Request':'06 — ابدأ طلب','Commission a service or reserve a template.':'اطلب خدمة أو احجز قالب.',
   'Share your scope, preferred template SKU, or project timeline. Receive a structured response plan with zero obligation.':'شارك نطاق شغلك أو رمز القالب أو مدتك، وبيوصلك رد منظم بلا أي التزام.'
  };
  var REV={};Object.keys(MAP).forEach(function(k){REV[MAP[k]]=k});
@@ -6227,7 +6243,6 @@ function next(){if(!touring)return;var list=stops();if(step>=list.length){window
 btn.addEventListener('click',function(){
  if(touring){end();return}
  touring=true;step=0;btn.classList.add('fk-on');btn.setAttribute('aria-pressed','true');label();
- var snd=document.getElementById('fk-sound');if(snd&&snd.getAttribute('aria-pressed')!=='true')snd.click();
  next();
 });
 ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(){if(touring)end()},{passive:true})});
