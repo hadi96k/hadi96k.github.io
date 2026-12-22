@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
 
   <!-- Three.js r160 UMD build (works on both HTTP and local file:// without CORS module errors) -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
@@ -2297,7 +2297,34 @@
 @media(max-width:760px){.bento{grid-template-columns:1fr}.glasscube{width:110px;height:110px}}
 @media(prefers-reduced-motion:reduce){.glasscube{animation:none}}
 </style>
-<link rel="alternate" hreflang="en" href="https://freelancekit.me/"><link rel="alternate" hreflang="ar" href="https://freelancekit.me/"><link rel="alternate" hreflang="x-default" href="https://freelancekit.me/"></head>
+<link rel="alternate" hreflang="en" href="https://freelancekit.me/"><link rel="alternate" hreflang="ar" href="https://freelancekit.me/"><link rel="alternate" hreflang="x-default" href="https://freelancekit.me/">
+<style id="fk-trending-p1">
+.hero-title{font-size:clamp(3rem,11vw,9.5rem)!important;line-height:.9!important;letter-spacing:-.05em;font-variation-settings:"wght" 640}
+html[dir=rtl] .hero-title{font-size:clamp(2.6rem,9vw,7.5rem)!important;line-height:1.05!important;letter-spacing:0}
+.section-title{font-size:clamp(2.2rem,6vw,5rem)!important;line-height:.95}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.hero-title{view-transition-name:fk-hero-title}
+.fk-fan{grid-column:1/-1;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:0;margin:26px auto 6px;max-width:560px;perspective:900px}
+.fk-fan-card{width:32%;aspect-ratio:4/5;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .48s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.fk-fan-card b{font-family:var(--font-display);font-size:clamp(1.4rem,4vw,2.4rem);line-height:1}
+.fk-fan-card span{font-size:.78rem;opacity:.9;line-height:1.35}
+.fk-fan-card:nth-child(1){background:linear-gradient(160deg,#6d28d9,#db2777);transform:rotate(-8deg) translateY(14px)}
+.fk-fan-card:nth-child(2){background:linear-gradient(160deg,#0f766e,#2563eb);transform:rotate(0);z-index:2;margin-inline:-4%}
+.fk-fan-card:nth-child(3){background:linear-gradient(160deg,#b45309,#dc2626);transform:rotate(8deg) translateY(14px)}
+html[dir=rtl] .fk-fan-card:nth-child(1){transform:rotate(8deg) translateY(14px)}
+html[dir=rtl] .fk-fan-card:nth-child(3){transform:rotate(-8deg) translateY(14px)}
+.fk-fan-card:hover,.fk-fan-card:focus-visible{transform:rotate(0) translateY(-8px) scale(1.04);z-index:3}
+@supports (animation-timeline:view()){
+ .reveal,.section-head,.product-card{animation:fk-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ .hero-title{animation:fk-wght linear both;animation-timeline:scroll();animation-range:0 60vh}
+ @keyframes fk-rise{from{opacity:.15;transform:translateY(46px)}to{opacity:1;transform:none}}
+ @keyframes fk-wght{from{font-variation-settings:"wght" 340;letter-spacing:-.02em}to{font-variation-settings:"wght" 700;letter-spacing:-.055em}}
+}
+@media(max-width:760px){.fk-fan-card:nth-child(1),.fk-fan-card:nth-child(3){display:none}.fk-fan-card{width:min(72vw,300px)}.hero-title{font-size:clamp(2.9rem,14vw,4.6rem)!important}}
+@media(prefers-reduced-motion:reduce){.fk-fan-card{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+</style>
+</head>
 <body>
   <a href="#main" class="skip-link" data-i18n="skip">Skip to main content</a>
 
@@ -2407,6 +2434,12 @@
             </div>
           </div>
 
+
+            <div class="fk-fan" aria-label="85">
+              <a class="fk-fan-card" href="#catalog"><b>85</b><span data-i18n="hero.stat1">Canva Template Suites</span></a>
+              <a class="fk-fan-card" href="#catalog"><b>EN/AR</b><span data-i18n="hero.stat3">Native RTL &amp; LTR</span></a>
+              <a class="fk-fan-card" href="#fields"><b>05</b><span data-i18n="hero.stat2">Free Browser Tools</span></a>
+            </div>
           <div class="hero-stage-spacer">
             <div class="hero-stage-card tilt-card">
               <div class="tilt-glare"></div>
@@ -4757,7 +4790,7 @@
     function initEvents() {
       // Language toggle
       $('#lang-toggle').addEventListener('click', () => {
-        applyLanguage(state.lang === 'en' ? 'ar' : 'en');
+        const _next=state.lang==='en'?'ar':'en'; if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(()=>applyLanguage(_next));}else{applyLanguage(_next);}
       });
 
       // Mobile drawer
