@@ -3894,31 +3894,6 @@ section{padding-block:clamp(28px,4vw,44px)!important}
       </style></head><body><div class="sheet">${node.innerHTML}</div>
 
 
-<style id="fk-daily-2026-12-23">
-/* daily-improve 2026-12-23: documented-defect fixes, CSS only, no new copy */
-/* fields caption readable over artwork */
-#fields .fields-caption{background:linear-gradient(160deg,rgba(5,7,10,.78),rgba(5,7,10,.55));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:18px 20px;backdrop-filter:blur(10px);max-width:min(440px,calc(100% - 36px))}
-#fields .fields-caption p{opacity:.95}
-/* cover strip: room for 3D tilt, no clipped first/last tile */
-.covers{padding:30px 18px!important;scroll-padding-inline:18px;scrollbar-width:thin}
-.covers .cover{transform-origin:center center}
-.covers .cover:first-child{margin-inline-start:4px}
-.covers .cover:last-child{margin-inline-end:4px}
-/* hero buttons keep EN order in RTL instead of swapping */
-.hero-cta-row{direction:ltr}
-.hero-cta-row .btn{direction:inherit}
-/* order form: paired selects/inputs align even when labels wrap */
-.field-grid-2{align-items:start}
-#order .field label{display:flex;align-items:flex-end;min-height:2.1em}
-#order .field input,#order .field select{min-height:48px}
-#order .field select{width:100%}
-/* floating cart sits just above sticky bar, covers less content */
-#fk-cart-btn{padding:10px 14px}
-@media(min-width:761px){#fk-cart-btn{bottom:24px}}
-@media(max-width:760px){#fk-cart-btn{bottom:calc(88px + env(safe-area-inset-bottom))}}
-/* anchor targets clear the floating header */
-section[id]{scroll-margin-top:118px}
-</style>
 </body>
 </body></html>`;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -6159,5 +6134,31 @@ if(window.matchMedia&&window.matchMedia('(pointer: fine)').matches){
 }catch(e){}
 })();
 </script>
+<style id="fk-daily-2026-12-23">
+/* daily-improve 2026-12-23: documented-defect fixes, CSS only, no new copy */
+/* fields caption readable over artwork */
+#fields .fields-caption{background-color:rgba(5,7,10,.72)!important;background:linear-gradient(160deg,rgba(5,7,10,.78),rgba(5,7,10,.55));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:18px 20px;backdrop-filter:blur(10px);max-width:min(440px,calc(100% - 36px))}
+#fields .fields-caption p{opacity:.95}
+/* cover strip: room for 3D tilt, no clipped first/last tile */
+.covers{padding:30px 18px!important;scroll-padding-inline:18px;scrollbar-width:thin}
+.covers .cover{transform-origin:center center}
+.covers .cover:first-child{margin-inline-start:4px}
+.covers .cover:last-child{margin-inline-end:4px}
+/* hero buttons keep EN order in RTL instead of swapping */
+.hero-cta-row{direction:ltr!important;flex-direction:row!important}
+.hero-cta-row .btn{direction:inherit}
+/* order form: paired selects/inputs align even when labels wrap */
+.field-grid-2{align-items:start}
+#order .field label{display:flex;align-items:flex-end;min-height:2.1em}
+#order .field{display:flex;flex-direction:column}
+#order .field input,#order .field select{height:52px;min-height:52px;flex:0 0 52px}
+#order .field select{width:100%}
+/* floating cart sits just above sticky bar, covers less content */
+#fk-cart-btn{padding:10px 14px}
+@media(min-width:761px){#fk-cart-btn{bottom:24px}}
+@media(max-width:760px){#fk-cart-btn{bottom:calc(88px + env(safe-area-inset-bottom))}}
+/* anchor targets clear the floating header */
+section[id]{scroll-margin-top:118px}
+</style>
 </body>
 </html>
