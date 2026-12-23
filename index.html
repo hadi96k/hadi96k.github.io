@@ -2621,8 +2621,8 @@ section{padding-block:clamp(28px,4vw,44px)!important}
                 <span data-i18n="hero.ctaPrimary">Explore 95 Templates</span>
                 <span class="btn-arrow flip" aria-hidden="true">→</span>
               </a>
-              <a href="#fields" class="btn btn-glass magnetic">
-                <span data-i18n="hero.ctaSecondary">Watch Our Fields in 3D</span>
+              <a href="#tools" class="btn btn-glass magnetic">
+                <span data-i18n="hero.ctaSecondary">Launch Free Tools</span>
               </a>
             </div>
             
@@ -2718,8 +2718,8 @@ section{padding-block:clamp(28px,4vw,44px)!important}
                 <option value="price-desc" data-i18n="catalog.sort.priceDesc">Price: High to Low</option>
                 <option value="name" data-i18n="catalog.sort.name">Name: A to Z</option>
               </select>
-              <select class="catalog-select" id="catalog-price" aria-label="$">
-                <option value="all">$</option>
+              <select class="catalog-select" id="catalog-price" aria-label="$8 - $44">
+                <option value="all">$8 – $44</option>
                 <option value="0-15">$0 – $15</option>
                 <option value="16-25">$16 – $25</option>
                 <option value="26-999">$26+</option>
@@ -3893,6 +3893,32 @@ section{padding-block:clamp(28px,4vw,44px)!important}
         .doc-section{margin-bottom:16px;font-size:14px;line-height:1.6;}.doc-note{background:#efeadd;padding:12px;border-radius:6px;font-size:12px;color:#4a4e56;margin-top:18px;}
       </style></head><body><div class="sheet">${node.innerHTML}</div>
 
+
+<style id="fk-daily-2026-12-23">
+/* daily-improve 2026-12-23: documented-defect fixes, CSS only, no new copy */
+/* fields caption readable over artwork */
+#fields .fields-caption{background:linear-gradient(160deg,rgba(5,7,10,.78),rgba(5,7,10,.55));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:18px 20px;backdrop-filter:blur(10px);max-width:min(440px,calc(100% - 36px))}
+#fields .fields-caption p{opacity:.95}
+/* cover strip: room for 3D tilt, no clipped first/last tile */
+.covers{padding:30px 18px!important;scroll-padding-inline:18px;scrollbar-width:thin}
+.covers .cover{transform-origin:center center}
+.covers .cover:first-child{margin-inline-start:4px}
+.covers .cover:last-child{margin-inline-end:4px}
+/* hero buttons keep EN order in RTL instead of swapping */
+.hero-cta-row{direction:ltr}
+.hero-cta-row .btn{direction:inherit}
+/* order form: paired selects/inputs align even when labels wrap */
+.field-grid-2{align-items:start}
+#order .field label{display:flex;align-items:flex-end;min-height:2.1em}
+#order .field input,#order .field select{min-height:48px}
+#order .field select{width:100%}
+/* floating cart sits just above sticky bar, covers less content */
+#fk-cart-btn{padding:10px 14px}
+@media(min-width:761px){#fk-cart-btn{bottom:24px}}
+@media(max-width:760px){#fk-cart-btn{bottom:calc(88px + env(safe-area-inset-bottom))}}
+/* anchor targets clear the floating header */
+section[id]{scroll-margin-top:118px}
+</style>
 </body>
 </body></html>`;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -3991,6 +4017,11 @@ section{padding-block:clamp(28px,4vw,44px)!important}
       populateOrderSelect();
       renderAllTools();
       updateDepthHud();
+      // daily-improve 2026-12-23: keep search/filter/sort/price across language switch
+      const _cs = $('#catalog-search'); if (_cs && _cs.value !== state.search) _cs.value = state.search;
+      const _cc = $('#search-clear'); if (_cc) _cc.classList.toggle('visible', !!state.search);
+      const _so = $('#catalog-sort'); if (_so) _so.value = state.sort;
+      const _pr = $('#catalog-price'); if (_pr) _pr.value = state.priceRange;
       try { localStorage.setItem('fk_lang', state.lang); } catch (e) {}
     }
 
