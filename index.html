@@ -2554,7 +2554,7 @@ section{padding-block:clamp(28px,4vw,44px)!important}
   <a href="#main" class="skip-link" data-i18n="skip">Skip to main content</a>
 
   <!-- Live Three.js 3D Studio Backdrop -->
-  
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
 
   <!-- Graceful CSS 3D Fallback if WebGL unavailable -->
   
@@ -3319,6 +3319,7 @@ section{padding-block:clamp(28px,4vw,44px)!important}
   <!-- Dedicated Print Container -->
   <div id="print-mount" aria-hidden="true"></div>
 
+  <script src="/assets/three.min.js" defer></script>
   <script>
     /* =====================================================================
        1. EDITABLE DATA CATALOG — EXACTLY 115 CANVA TEMPLATE PRODUCTS
@@ -4691,7 +4692,7 @@ section{padding-block:clamp(28px,4vw,44px)!important}
       right.lookAt(0, 0, 0);
       envScene.add(right);
 
-      const rt = pmrem.fromScene(envScene, 0.045);
+      const rt = pmrem.fromScene(envScene, 0.035);
       pmrem.dispose();
       return rt.texture;
     }
@@ -4766,7 +4767,8 @@ section{padding-block:clamp(28px,4vw,44px)!important}
       ctx.fillRect(62, 244, 120, 7);
 
       const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
+      if ('colorSpace' in tex) tex.colorSpace = THREE.SRGBColorSpace;
+      else tex.encoding = THREE.sRGBEncoding;
       tex.anisotropy = 4;
       return tex;
     }
@@ -4792,7 +4794,9 @@ section{padding-block:clamp(28px,4vw,44px)!important}
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.15;
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+        else renderer.outputEncoding = THREE.sRGBEncoding;
+        document.body.classList.add('webgl-active');
 
         const scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(0x07080a, 0.048);
@@ -4836,7 +4840,6 @@ section{padding-block:clamp(28px,4vw,44px)!important}
           metalness: 0.08,
           roughness: 0.12,
           transmission: 0.72,
-          thickness: 0.55,
           transparent: true,
           opacity: 0.55,
           ior: 1.48
@@ -5517,8 +5520,13 @@ setInterval(localizeFields,700);localizeFields();
 
 
 <style id="fk-qa-fix2">
-#scene-canvas,.fallback-stage,.backdrop-atmosphere,#fk-ridge,#fields-canvas{display:none!important}
+.fallback-stage,.backdrop-atmosphere,#fk-ridge,#fields-canvas{display:none!important}
 main section{position:relative;z-index:2;background:linear-gradient(180deg,#050609,#07090d)}
+body.webgl-active:not(.webgl-fallback) #scene-canvas{display:block!important;opacity:.72!important}
+body.webgl-active:not(.webgl-fallback) main section{background:linear-gradient(180deg,rgba(5,6,9,.76),rgba(7,9,13,.84))!important}
+body.webgl-active:not(.webgl-fallback) main section#top{background:transparent!important}
+body.webgl-active:not(.webgl-fallback) .fk-aw-video img{opacity:.34!important}
+body.webgl-fallback .fk-aw-video img{opacity:.92!important}
 .fields-stage{transform:none!important;clip-path:none!important;opacity:1!important;isolation:isolate}
 .fk-fix-field{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;z-index:2;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .fk-fix-field.on{opacity:1}
