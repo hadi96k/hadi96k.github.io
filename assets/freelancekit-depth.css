@@ -446,3 +446,82 @@ html {
     transform: none !important;
   }
 }
+
+.fk-home .fk-scroll-progress {
+  position: fixed;
+  z-index: 30;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fk-home .fk-scroll-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #fb7185, #c084fc, #38bdf8);
+  box-shadow: 0 0 12px rgba(192, 132, 252, .8);
+}
+
+.fk-home .fk-hero-stack {
+  translate: 0 var(--fk-scroll-visual-y, 0px);
+}
+
+.fk-home.fk-motion-ready .fk-reveal {
+  opacity: 0;
+  filter: blur(3px);
+  translate: 0 calc(var(--fk-reveal-offset, 20px) + var(--fk-scroll-offset, 0px));
+  transition: opacity .65s ease, filter .65s ease, translate .65s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--fk-reveal-delay, 0ms);
+}
+
+.fk-home.fk-motion-ready .fk-reveal.is-visible {
+  --fk-reveal-offset: 0px;
+  opacity: 1;
+  filter: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fk-home .card {
+    transform: perspective(700px) rotateX(calc(4deg + var(--fk-tilt-x, 0deg))) rotateY(var(--fk-tilt-y, 0deg));
+  }
+
+  .fk-home .card:hover {
+    transform: perspective(700px) rotateX(var(--fk-tilt-x, 0deg)) rotateY(var(--fk-tilt-y, 0deg)) translateY(-8px);
+  }
+
+  .fk-home .fk-card {
+    transform: perspective(1000px) rotateX(var(--fk-tilt-x, 0deg)) rotateY(var(--fk-tilt-y, 0deg));
+  }
+
+  .fk-home .fk-card:hover {
+    transform: perspective(1000px) rotateX(var(--fk-tilt-x, 0deg)) rotateY(var(--fk-tilt-y, 0deg)) translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-home .fk-scroll-progress i {
+    box-shadow: none;
+  }
+
+  .fk-home .fk-reveal {
+    opacity: 1 !important;
+    filter: none !important;
+    translate: none !important;
+    transition: none !important;
+  }
+
+  .fk-home .fk-hero-stack {
+    translate: none !important;
+  }
+
+  .fk-home .card,
+  .fk-home .fk-card {
+    transform: none !important;
+  }
+}

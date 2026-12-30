@@ -44,7 +44,7 @@ section{text-shadow:0 3px 24px #000}
 .cta{background:radial-gradient(circle at 50% 0,rgba(124,58,237,.34),transparent 55%),rgba(5,3,10,.45);backdrop-filter:blur(8px)}
 footer{background:rgba(5,3,10,.62);backdrop-filter:blur(10px)}
 @media(max-width:640px){#orbWrap{width:27vw;top:9vh}}
-</style><link rel="stylesheet" href="/assets/freelancekit-depth.css"><script type="importmap">{"imports":{"three":"./assets/three/three.module.js","three/addons/":"./assets/three/addons/"}}</script></head><body class="fk-home"><div id="sceneBg" aria-hidden="true"></div><canvas id="scene" aria-label="Real 3D laptop showing FreelanceKit templates"></canvas>
+</style><link rel="stylesheet" href="/assets/freelancekit-depth.css"><script type="importmap">{"imports":{"three":"./assets/three/three.module.js","three/addons/":"./assets/three/addons/"}}</script></head><body class="fk-home"><div class="fk-scroll-progress" aria-hidden="true"><i></i></div><div id="sceneBg" aria-hidden="true"></div><canvas id="scene" aria-label="Real 3D laptop showing FreelanceKit templates"></canvas>
 <header><div class="logo">Freelance<b>Kit</b></div><nav class="fk-nav" aria-label="Main">
 <a class="fk-nav-wide" href="#templates">115 templates</a><a class="fk-nav-wide" href="#store">Store</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><button type="button" id="fkLang" aria-label="Switch language">العربية</button></nav></header>
 <div id="orbWrap" aria-hidden="true"><canvas id="orb"></canvas><div id="orbLabel">FreelanceKit</div></div><main><div class="journey" id="journey"><div class="stage"><div class="bg" id="bg"></div><div class="shade"></div><div class="ring" id="ring"></div><div class="fk-hero-stack" aria-hidden="true"><span class="fk-hero-stack__sheet"></span><span class="fk-hero-stack__screen"></span><span class="fk-hero-stack__chip"></span></div><div class="hint">Scroll</div>
@@ -182,7 +182,8 @@ html[dir="rtl"] h1,html[dir="rtl"] section h2,html[dir="rtl"] .chapter h2{letter
 <footer><b>FreelanceKit</b><span>115 Canva templates in the catalog</span><nav class="fk-foot-links"><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav></footer>
 <script>
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let reduced=motionPreference.matches;
 let target=0,current=0;
 function measure(){const j=$('journey'),r=j.getBoundingClientRect(),total=j.offsetHeight-innerHeight;target=clamp(-r.top/total,0,1);if(reduced)frame(performance.now())}
 addEventListener('scroll',measure,{passive:true});addEventListener('resize',measure);measure();
@@ -190,10 +191,12 @@ function frame(t){current=reduced?target:current+(target-current)*.075;const p=c
 const x=lerp(-16,16,p),y=lerp(2,-5,p)+Math.sin(t/1100)*.7,ry=lerp(-24,24,p)+idle,rx=lerp(12,-6,p),s=lerp(.78,1.18,Math.sin(p*Math.PI)*.65+p*.35);
 $('bg').style.transform=`scale(${lerp(1.08,1.28,p)}) translateY(${lerp(0,-3,p)}%)`;
 $('ring').style.transform=`translate(-50%,-50%) rotateX(68deg) rotateZ(${p*160+(reduced?0:t/80)}deg) scale(${lerp(.85,1.15,p)})`;
+$('journey').style.setProperty('--fk-scroll-visual-y',reduced?'0px':`${-p*26}px`);
 $('copy').style.opacity=clamp(1-p*3.2,0,1);$('copy').style.transform=`translateY(${-p*90}px)`;
 const a=clamp((p-.32)/.16,0,1)*clamp((.68-p)/.14,0,1);$('ch1').style.opacity=a;$('ch1').style.transform=`translateY(${(1-a)*36}px)`;
 const b=clamp((p-.7)/.18,0,1);$('ch2').style.opacity=b;$('ch2').style.transform=`translateY(${(1-b)*36}px)`;
 $('bar').style.width=(p*100)+'%';if(!reduced)requestAnimationFrame(frame)}if(!reduced)requestAnimationFrame(frame);
+motionPreference.addEventListener('change',event=>{reduced=event.matches;if(reduced){current=target;frame(performance.now())}else requestAnimationFrame(frame)});
 </script>
 <script>
 /* Orbkit SHDR-11 Hydrogen - MIT license, github.com/zzzzshawn/orbkit
@@ -201,7 +204,8 @@ $('bar').style.width=(p*100)+'%';if(!reduced)requestAnimationFrame(frame)}if(!re
    State presets idle/thinking/speaking are the original Orbkit values. */
 (function(){
 const canvas=document.getElementById('orb'),wrap=document.getElementById('orbWrap');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let reduced=motionPreference.matches;
 const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true});
 if(!gl){wrap.style.display='none';return}
 const VERT='attribute vec2 aPos;void main(){gl_Position=vec4(aPos,0.0,1.0);}';
@@ -329,6 +333,7 @@ function frame(now){const dt=reduced?0:Math.min(.05,(now-last)/1000);last=now;co
  wrap.style.transform=`translate(${x}vw,${y}vh) scale(${s})`;
  if(!reduced)requestAnimationFrame(frame)}
 if(!reduced)requestAnimationFrame(frame);
+motionPreference.addEventListener('change',event=>{reduced=event.matches;if(reduced)frame(performance.now());else requestAnimationFrame(frame)});
 })();
 </script>
 <script type="module">
@@ -337,7 +342,8 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const canvas=document.getElementById('scene'), bg=document.getElementById('sceneBg');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let reduced=motionPreference.matches;
 const mobile=innerWidth<700;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.max(.5,Math.min(devicePixelRatio,mobile?1.8:2,3840/innerWidth,2160/innerHeight)));
@@ -632,8 +638,83 @@ function tick(){
  if(!document.body.classList.contains('scene-ready'))document.body.classList.add('scene-ready');
 }
 onScroll();if(!reduced)tick();
+motionPreference.addEventListener('change',event=>{reduced=event.matches;if(reduced)tick();else requestAnimationFrame(tick)});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);});
+</script><script>
+(()=>{
+ const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+ const progress=document.querySelector('.fk-scroll-progress');
+ const progressFill=progress.querySelector('i');
+ const journey=document.getElementById('journey');
+ const heroVisual=document.querySelector('.fk-hero-stack');
+ const revealTargets=[...document.querySelectorAll('section[id],.cta,.card,.fk-card')];
+ const cards=[...document.querySelectorAll('.card,.fk-card')];
+ let scrollFrame=0,observer;
+
+ function reveal(){
+  if(motionPreference.matches||!('IntersectionObserver' in window)){document.body.classList.remove('fk-motion-ready');return}
+  revealTargets.forEach((target,index)=>{
+   target.classList.add('fk-reveal');
+   if(target.matches('.card,.fk-card'))target.style.setProperty('--fk-reveal-delay',`${index%4*65}ms`);
+  });
+  document.body.classList.add('fk-motion-ready');
+  observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+  }),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  revealTargets.forEach(target=>observer.observe(target));
+ }
+
+ function updateScroll(){
+  scrollFrame=0;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const amount=max>0?clamp(scrollY/max,0,1):0;
+  progressFill.style.transform=`scaleX(${amount})`;
+  if(journey&&heroVisual){
+   const range=journey.offsetHeight-innerHeight;
+   const heroProgress=range>0?clamp(-journey.getBoundingClientRect().top/range,0,1):0;
+   heroVisual.style.setProperty('--fk-scroll-visual-y',motionPreference.matches?'0px':`${-heroProgress*26}px`);
+  }
+  cards.forEach(card=>{
+   if(motionPreference.matches){card.style.setProperty('--fk-scroll-offset','0px');return}
+   const rect=card.getBoundingClientRect();
+   const distance=(rect.top+rect.height/2-innerHeight/2)/innerHeight;
+   card.style.setProperty('--fk-scroll-offset',`${clamp(-distance*8,-10,10)}px`);
+  });
+ }
+
+ function requestScrollUpdate(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll)}
+ addEventListener('scroll',requestScrollUpdate,{passive:true});
+ addEventListener('resize',requestScrollUpdate,{passive:true});
+ motionPreference.addEventListener('change',()=>{
+  if(observer)observer.disconnect();
+  revealTargets.forEach(target=>{
+   target.classList.remove('is-visible');
+   target.style.removeProperty('--fk-tilt-x');
+   target.style.removeProperty('--fk-tilt-y');
+  });
+  reveal();
+  requestScrollUpdate();
+ });
+ if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+  cards.forEach(card=>{
+   card.addEventListener('pointermove',event=>{
+    if(motionPreference.matches)return;
+    const rect=card.getBoundingClientRect();
+    const x=(event.clientY-rect.top)/rect.height-.5;
+    const y=(event.clientX-rect.left)/rect.width-.5;
+    card.style.setProperty('--fk-tilt-x',`${clamp(-x*8,-5,5)}deg`);
+    card.style.setProperty('--fk-tilt-y',`${clamp(y*10,-7,7)}deg`);
+   },{passive:true});
+   card.addEventListener('pointerleave',()=>{
+    card.style.removeProperty('--fk-tilt-x');
+    card.style.removeProperty('--fk-tilt-y');
+   },{passive:true});
+  });
+ }
+ reveal();
+ updateScroll();
+})();
 </script><style id="fk-daily-2026-12-29">header{padding-top:calc(16px + env(safe-area-inset-top))}header a{display:inline-flex;align-items:center;min-height:44px}section[id]{scroll-margin-top:96px}:focus-visible{outline:3px solid #c084fc;outline-offset:3px;border-radius:6px}@media (forced-colors:active){header a,.fk-btn,.fk-filters button{border:1px solid ButtonText}:focus-visible{outline-color:Highlight}}</style><noscript><style>.journey{height:auto!important}.stage{position:relative!important;height:auto!important;min-height:100dvh}</style></noscript>
 <script>
 (function(){
