@@ -88,8 +88,8 @@ footer{background:rgba(5,3,10,.62);backdrop-filter:blur(10px)}
 const FKP=[{"name": "Executive Financial Model", "cat": "Excel", "price": 24, "desc": "Dashboard and forecasts and investor ready reports in one workbook."}, {"name": "Family Budget Planner", "cat": "Excel", "price": 12, "desc": "Monthly income and expenses and goals and debt tracking with live charts."}, {"name": "Pitch Deck Pro", "cat": "PowerPoint", "price": 19, "desc": "A cinematic investor deck with editable slides and data stories."}, {"name": "Academic Morph Deck", "cat": "PowerPoint", "price": 15, "desc": "Morph transitions and outline flow and polished academic layouts."}, {"name": "Agency OS", "cat": "Notion", "price": 21, "desc": "Clients and projects and content and finance in one calm workspace."}, {"name": "Creator Content System", "cat": "Notion", "price": 14, "desc": "Plan and produce and publish content without losing an idea."}];
 const fkModal=document.getElementById('fkModal'),fkContent=document.getElementById('fkContent');
 let fkLast=null;
-function fkOpen(html,btn){fkLast=btn;fkContent.innerHTML=html;const h=fkContent.querySelector('h3');if(h)h.id='fkModalTitle';fkModal.classList.add('open');document.body.style.overflow='hidden';document.getElementById('fkClose').focus()}
-function fkClose(){fkModal.classList.remove('open');document.body.style.overflow='';if(fkLast)fkLast.focus()}
+function fkOpen(html,btn){fkLast=btn;fkContent.innerHTML=html;const h=fkContent.querySelector('h3');if(h)h.id='fkModalTitle';fkModal.classList.add('open');document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden';document.getElementById('fkClose').focus()}
+function fkClose(){fkModal.classList.remove('open');document.body.style.overflow='';document.documentElement.style.overflow='';if(fkLast)fkLast.focus()}
 document.getElementById('fkClose').onclick=fkClose;
 fkModal.addEventListener('click',e=>{if(e.target===fkModal)fkClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape')fkClose();if(e.key==='Tab'&&fkModal.classList.contains('open')){const f=[...fkModal.querySelectorAll('button,a[href]')].filter(el=>el.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
@@ -695,6 +695,7 @@ function apply(l){
   document.title=ar?"FreelanceKit — قوالب وحزم":"FreelanceKit — Templates and Kits";
   const btn=document.getElementById("fkLang"); btn.textContent=ar?"English":"العربية"; btn.lang=ar?"en":"ar";
   walk(document.body,ar);
+  const mq=document.querySelector(".marquee div"); if(mq) mq.textContent=(ar?'الهوية ✦ السوشيال ميديا ✦ المحتوى ✦ عروض الاستثمار ✦ الفعاليات ✦ المتاجر ✦ عروض الأسعار ✦ الهوية ✦ السوشيال ميديا ✦ المحتوى ✦ عروض الاستثمار ✦ الفعاليات ✦ المتاجر ✦ عروض الأسعار ✦':'BRANDING ✦ SOCIAL ✦ CONTENT ✦ PITCH DECKS ✦ EVENTS ✦ ECOMMERCE ✦ PROPOSALS ✦ BRANDING ✦ SOCIAL ✦ CONTENT ✦ PITCH DECKS ✦ EVENTS ✦ ECOMMERCE ✦ PROPOSALS ✦')+"\u00a0";
   localStorage.setItem("fk-lang",l);
 }
 document.getElementById("fkLang").addEventListener("click",()=>apply(lang==="ar"?"en":"ar"));
